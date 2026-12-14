@@ -2,6 +2,12 @@ const $ = s=>document.querySelector(s);
 if(/^#\/?(home|projects?|chats|activity|review|agents|missions|studio|workspaces?)([/?]|$)/.test(location.hash))
   location.replace('/workspace'+location.hash);
 
+const relay=['Mondial Relay',null,
+  'Répondre à un client dont le colis semble bloqué',
+  'Repérer le numéro de colis et le code postal dans le message.',
+  'Vérifier le dernier événement de suivi.',
+  'Le conseiller valide la réponse ou demande une enquête.',
+  'Bonjour Camille, votre colis a été scanné lundi à 8 h 45 au dépôt de Lille. Aucun nouveau passage n’apparaît depuis. Je vais demander une vérification au transporteur avant de vous confirmer la date de livraison.'];
 const cases=[
   ['Immobilier',/immobili|real estate|appartement|location de biens|property management/,
     'Préparer une visite dès le premier message',
@@ -52,7 +58,7 @@ import {project,searchCard} from '/project.js';
 import {bubble,suggestions,scrollToLatest} from '/direction.js';
 const preview=$('#preview'), composer=$('#composer'), input=$('#composer input');
 let pending,current,brief='';
-const sectors=()=>suggestions(cases.map(item=>item[0]),answer);
+const sectors=()=>suggestions([relay,...cases].map(item=>item[0]),answer);
 const followups=()=>suggestions(['Autre métier','En parler à Louis'],answer);
 function present(item,source,generated=false){
   current=item;
@@ -88,7 +94,7 @@ async function answer(raw){
       return;
     }
   }
-  const exact=cases.find(c=>normalize(c[0])===normalize(value));
+  const exact=[relay,...cases].find(c=>normalize(c[0])===normalize(value));
 
   const web=/^https?:\/\/|^[^\s]+\.[a-z]{2,}(?:[/?#]|$)/i.test(value);
   let context=value,source=value;
@@ -98,38 +104,44 @@ async function answer(raw){
   const search=searchCard(value,web);
   $('#thread').append(search.card);
   scrollToLatest();
-  const pause=()=>new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520));
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,1200));
   suggestions([]);
   composer.querySelector('button').disabled=true;
   let scenario;
   try{
     const first=pause();
-    if(exact&&!web){
-      await first;
-      if(signal.aborted)return;
-      search.done({});
-      await pause();
-      if(!signal.aborted)present(exact,value);
-      return;
+    let data;
+    if(!exact){
+      try{
+        const response=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(web?{site:value}:{activity:context}),signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
+        if(!response.ok)throw Error();
+        data=await response.json();
+      }catch{
+        if(signal.aborted)return;
+      }
     }
-    const response=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(web?{site:value}:{activity:context}),signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
-    if(!response.ok)throw Error();
-    const data=await response.json();
     await first;
     if(signal.aborted)return;
-    search.done(data);
-    await pause();
-    if(signal.aborted)return;
-    context=data.context;
-    source=web?[data.host,data.title].filter(Boolean).join(' · '):context;
-    scenario=data.scenario;
-  }catch{
-    if(signal.aborted)return;
-    if(web){
+    if(web&&!data){
       bubble('Je n’ai pas pu lire cette page. Quel est votre métier ?');
       sectors();
       return;
     }
+    if(data){
+      context=data.context;
+      source=web?[data.host,data.title].filter(Boolean).join(' · '):context;
+      scenario=data.scenario;
+    }
+    const isRelay=exact===relay||/^(www\.)?mondialrelay\.fr$/i.test(data?.host||'');
+    search.done(data||{},isRelay);
+    await pause();
+    if(signal.aborted)return;
+    search.finish(isRelay);
+    await pause();
+    if(signal.aborted)return;
+    search.card.remove();
+    if(isRelay)return present(relay,'Mondial Relay');
+    if(exact)return present(exact,value);
   }finally{
     search.card.remove();
     if(!signal.aborted){
@@ -177,3 +189,5 @@ composer.onsubmit=event=>{
   input.value='';
   input.focus();
 };
+
+$('#relay').onclick=()=>openChat('Mondial Relay');
