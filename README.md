@@ -202,3 +202,16 @@ Role contracts in `agent-instructions.mjs` are included in actual Codex turns: A
 ## Mission worker diagnostics
 
 The launch confirmation checks that Git and Codex can start on the worker. If either executable is missing, denied by the process permissions, or times out, the launch stays disabled and shows a recovery message. Use **Vérifier le worker** after correcting the worker installation or restarting Lew in an authorized terminal. The server repeats this check for mission creation requests, before persisting a mission. This check does not verify repository permissions, model quotas, or the Codex account; the existing account check still applies. It never grants permissions automatically.
+
+### Public Lew demo
+
+The French prospect page lives at / and the desktop at /workspace. The public
+POST /analyze route uses only a supplied activity or a public HTTPS homepage.
+No credentials from the desktop are used. Sector examples work without a model.
+
+For tailored scenarios, set LEW_DEMO_ENDPOINT (full trusted OpenAI-compatible
+chat completions endpoint), LEW_DEMO_MODEL and optionally LEW_DEMO_KEY on the
+server. Use a dedicated low-budget key and configure per-client throttling at
+the reverse proxy before enabling a paid endpoint. The provider receives up to
+4,500 characters of page text or the submitted activity. Check provider
+retention settings before launch. The contact link opens a draft email only.
