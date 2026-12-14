@@ -97,3 +97,4 @@ body:has(#preview[open]){overflow:hidden}
  @keyframes chat-in{from{opacity:0;transform:translateY(7px)}}
 }
 .hero #lewScene .lew-link{stroke:#bcd8ff!important;stroke-width:1.75!important;stroke-dasharray:3 7!important}
+#preview-title img{background:#161521;border-radius:50%!important;padding:5px}
