@@ -1,59 +1,36 @@
-@font-face{font-family:Inter;src:url(/inter.woff2)}
-*{box-sizing:border-box}
-body{margin:auto;background:#faf9f5;color:#28232c;font:16px/1.55 Inter,system-ui;width:min(1180px,90%)}
-header,footer,.bar,nav,.field,#choices{display:flex;align-items:center;gap:24px}
-header,footer{justify-content:space-between;padding:20px 0;font-size:14px}
-header{border-bottom:1px solid #3020391a}
-.brand{font-size:38px;letter-spacing:-3px;font-weight:840;line-height:1}
-.brand span,em{color:#6947c4}
-a,button{cursor:pointer;color:inherit;text-decoration:none}
-a:hover{text-decoration:underline}
-button,input{font:inherit}
-.button{background:#28232c;color:white;border:0;border-radius:32px;padding:13px 21px;font-weight:550;white-space:nowrap;transition:background .2s}
-.button:hover{background:#6947c4;text-decoration:none}
-#demo{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:72px 0 95px}
-h1,h2{letter-spacing:-.06em;line-height:1.04;font-weight:590;text-wrap:balance}
-h1{font-size:clamp(48px,5.75vw,78px);margin:24px 0}
-em{font-family:Georgia,serif;font-weight:400}
-p{color:#615e67}
-.intro>p:not(.tag){font-size:19px;max-width:480px}
-.tag{font-size:12px;letter-spacing:.11em;font-weight:650;color:#6745b4}
-form{margin-top:38px}
-label,b{font-weight:620;font-size:15px}
-.field{background:white;border:1px solid #c9c5cf;border-radius:40px;padding:6px 6px 6px 20px;gap:5px;margin:9px 0;box-shadow:0 6px 18px #301c5908}
-.field:focus-within{outline:2px solid #7955cc}
-input{width:100%;min-width:0;border:0;outline:none}
-small,footer{color:#686271;font-size:13px;overflow-wrap:anywhere}
-#choices{gap:7px;flex-wrap:wrap;margin-top:18px}
-#choices button{border:1px solid #dedbe2;border-radius:22px;padding:7px 12px;font-size:13px;background:transparent}
-#choices button[aria-pressed=true],#choices button:hover{background:#ede7ff;border-color:#c4b5ec;color:#50359b}
-article{position:relative;background:white;border-radius:28px;box-shadow:0 22px 65px #50368417,0 0 0 1px #34204312;scroll-margin:20px;min-width:0}
-article:before{content:"";position:absolute;inset:-35px;z-index:-1;background:radial-gradient(ellipse at 70% 25%,#d1bcff,transparent 71%),radial-gradient(ellipse at 30% 75%,#ffd1ac,transparent 70%);filter:blur(20px)}
-.bar{background:#f3efff;border-radius:28px 28px 0 0;padding:16px 27px;gap:10px;font-size:21px;letter-spacing:-.04em}
-#mode{margin-left:auto;letter-spacing:0;color:#563ca2}
-.body{padding:24px 32px 28px}
-h2{font-size:32px;margin:9px 0 24px;line-height:1.12;letter-spacing:-.045em}
-ol{padding:0;list-style:none;counter-reset:step}
-li{display:flex;align-items:center;gap:14px;position:relative;font-size:15px;margin-bottom:16px;counter-increment:step}
-li:before{content:counter(step);display:grid;place-items:center;flex:none;width:33px;height:33px;background:#eee9ff;color:#583aad;border-radius:12px;font-weight:650}
-li:not(:last-child):after{content:"";position:absolute;left:16px;top:calc(50% + 17px);height:calc(100% - 17px);border-left:1px dashed #bdaae0}
-li:last-child:before{background:#ffead6;color:#99450a}
-.output{background:#f8f7f5;border-radius:16px;padding:15px 19px;margin:22px 0;font-size:14px}
-.output p{margin:5px 0 0}
-#contact{color:#5939ae;font-weight:620;font-size:15px}
-#projet{padding:55px 0;border-block:1px solid #dedbe2}
-#projet h2{font-size:clamp(32px,4vw,48px)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-@media(max-width:900px){
-#demo,.steps{grid-template-columns:1fr;gap:42px}
-#demo{padding:44px 0}
-body{width:min(92%,590px)}
-nav{display:none}
-article:before{inset:-10px}
-.steps{gap:12px}
-.body,.bar{padding:20px}
-h2{font-size:27px}
-.button{padding:12px 15px;font-size:14px}
-.intro>p:not(.tag){font-size:17px}
-#choices button{padding:7px 10px}
+#lew-demo{width:100%;max-width:570px;display:grid;gap:12px;min-width:0}
+#lew-demo label{font-size:15px;font-weight:650}
+#lew-demo .lew-neon{width:100%;min-width:0;cursor:text}
+#lew-demo .lew-neon__label{padding:6px 6px 6px 20px;gap:6px;background:white}
+#lew-demo input{min-width:0;width:100%;border:0;background:none;color:#141418;font:inherit;font-size:16px;outline:none}
+#site{scroll-margin:160px}
+#lew-demo .lew-neon:focus-within{box-shadow:0 0 34px #ac86ff69}
+#lew-demo .lew-neon:focus-within .lew-neon__halo{opacity:1}
+#go,#examples,#preview button{cursor:pointer;font:inherit;border:0}
+#go{background:#101112;border-radius:32px;color:white;white-space:nowrap;padding:14px 21px;font-weight:600}
+#hint{font-size:12px;color:#686571;line-height:1.45}
+#examples{justify-self:start;background:none;color:#6045a5;font-size:14px;font-weight:600;padding:0}
+#examples:hover,#handoff:hover{text-decoration:underline}
+.hero__content{background:radial-gradient(ellipse at 38% 58%,#ece5ff88,transparent 58%)}
+#preview{width:min(590px,93vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(20px,4vw,36px);color:#fafaff;border:2px solid transparent;border-radius:30px;background:linear-gradient(145deg,#211f2a,#111115 60%) padding-box,conic-gradient(#9c8bff,#55bdfa,#58e4ca,#ffdb8d,#f99989,#9c8bff) border-box;box-shadow:0 0 55px #b19aff88,0 30px 90px #0e091b6b}
+#preview::backdrop{background:#16102277;backdrop-filter:blur(8px)}
+#preview-title{display:flex;align-items:center;gap:10px;font-size:16px}
+#dismiss{float:right;background:none;color:white;font-size:26px!important;line-height:1;padding:0 6px}
+#status,#preview small{color:#c8c3d6;overflow-wrap:anywhere}
+#status{margin:18px 0;font-size:15px}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+#choices button{padding:7px 12px;border-radius:20px;background:#ffffff13;color:white;font-size:13px}
+#choices button[aria-pressed=true],#choices button:hover{background:#ded3ff;color:#241e33}
+#title{font-size:clamp(24px,4vw,31px);line-height:1.13;letter-spacing:-.04em;margin:12px 0 20px}
+#result ol{padding-left:22px;list-style:decimal}
+#result li{margin:9px 0}
+#result li::marker,#handoff{color:#cebaff;font-weight:600}
+#preview .output{background:#ffffff0e;padding:16px;margin:20px 0;border-radius:16px;font-size:15px}
+#draft{margin:6px 0 0;color:#ddd9ea}
+@media(max-width:700px){#go{padding:12px 14px}#lew-demo .lew-neon__label{padding-left:12px}#lew-demo{margin:24px auto;text-align:left}}
+@media(min-width:701px){
+ .hero > .wrap.hero__copy{height:auto!important;max-height:none!important}
+ .hero .hero__content{gap:16px}
+ .hero .lew-value{margin-top:0!important}
+ .hero .lew-value .lew-value__icon{width:clamp(72px,8vw,146px);height:clamp(72px,8vw,146px)}
 }

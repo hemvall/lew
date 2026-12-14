@@ -51,22 +51,23 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 const statusLine=$('#status');
 let pending;
 function show(item,source,mode,focus=true){
+  $('#result').hidden=false;
   const [name,,title,...steps]=item;
   $('#source').textContent=source;
   $('#mode').textContent=mode;
   $('#title').textContent=title;
   $('#draft').textContent=steps.pop();
-  $('ol').replaceChildren(...steps.map(step=>{
+  $('#result ol').replaceChildren(...steps.map(step=>{
     const li=document.createElement('li');
     li.textContent=step;
     return li;
   }));
-  $('#contact').href='mailto:pro.louis.serrano@gmail.com?subject='+encodeURIComponent('Projet IA — '+name)+'&body='+encodeURIComponent('Bonjour Louis,\n\nJe souhaite étudier ce scénario avec vous.\n'+source+'\n'+title+'\n'+steps.join('\n')+'\n\nNos outils et contraintes : ');
+  $('#handoff').href='mailto:pro.louis.serrano@gmail.com?subject='+encodeURIComponent('Projet IA — '+name)+'&body='+encodeURIComponent('Bonjour Louis,\n\nJe souhaite étudier ce scénario avec vous.\n'+source+'\n'+title+'\n'+steps.join('\n')+'\n\nNos outils et contraintes : ');
   for(const button of $('#choices').children) button.setAttribute('aria-pressed',String(button.textContent===name));
   const result=$('#result');
   if(focus){
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      $('.body').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320});
+      $('#result').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320});
     if(matchMedia('(max-width:900px)').matches) result.focus();
   }
 }
@@ -87,9 +88,20 @@ for(const item of cases){
   $('#choices').append(button);
 }
 show(cases[0],'Immobilier','Exemple métier',false);
-$('form').onsubmit=async event=>{
+const preview=$('#preview');
+$('#dismiss').onclick=()=>preview.close();
+preview.onclose=()=>reset();
+$('#examples').onclick=()=>{
+  statusLine.textContent='Choisissez un métier pour voir un exemple fictif.';
+  show(cases[0],'Immobilier','Exemple métier',false);
+  preview.showModal();
+};
+$('#lew-demo').onsubmit=async event=>{
   event.preventDefault();
   reset();
+  $('#result').hidden=true;
+  statusLine.textContent='Saisissez un site ou une activité.';
+  preview.showModal();
   const value=$('#site').value.trim();
   let context=value,source=value;
   const web=/^https?:\/\/|^[^\s]+\.[a-z]{2,}(?:[/?#]|$)/i.test(value);
