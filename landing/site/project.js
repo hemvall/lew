@@ -1,6 +1,6 @@
 const format=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1});
 const euros=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
-const estimates={Transport:[400,6],Immobilier:[120,8],Artisanat:[60,12],Recrutement:[80,15],'E-commerce':[300,5],Comptabilité:[200,6],Services:[100,10]};
+const estimates={'Mondial Relay':[400,6],Transport:[400,6],Immobilier:[120,8],Artisanat:[60,12],Recrutement:[80,15],'E-commerce':[300,5],Comptabilité:[200,6],Services:[100,10]};
 export function gains([count,minutes,rate,initial,monthly]){
   const hours=count*minutes/60;
   const gross=hours*rate*12;
@@ -20,13 +20,16 @@ export function searchCard(value,web){
     list.append(row);
     card.scrollIntoView({block:'nearest'});
   }
-  step(web?'Lecture des pages publiques…':'Analyse de votre activité…');
-  return {card,done(data){
+  step(web?'Lecture des pages publiques…':value.toLowerCase()==='mondial relay'?'Démo guidée · Suivi des colis…':'Analyse de votre activité…');
+  return {card,done(data,relay){
     list.replaceChildren();
     if(web){
       for(const path of data.pages||['/']) step('Page lue · '+path);
     }else step('Activité reçue');
-    step('Identification du métier et préparation du projet…');
+    step(relay?'Repérage des informations de suivi…':'Identification des tâches répétitives…');
+  },finish(relay){
+    list.lastChild.textContent=relay?'Numéro de colis et code postal':'Étude du besoin';
+    step('Préparation du scénario et estimation des gains…');
   }};
 }
 
@@ -58,6 +61,13 @@ export function project(item,source,generated){
   q('.company b').textContent=source===sector?sector:source.slice(0,110);
   q('.company small').textContent=(source===sector?'':sector+' · ')+(generated?'Proposition IA':'Projet illustratif');
   q('h3').textContent=task;
+  if(sector==='Mondial Relay'){
+    q('.company small').textContent='Transport · Démo indépendante, données fictives';
+    const example=document.createElement('div');
+    example.className='relay-case';
+    example.innerHTML='« Mon colis n° 12345678 pour le 59000 n’a pas bougé depuis lundi. Où en est-il ? » <a href="https://www.mondialrelay.fr/faq/application-mobile/comment-ajouter-un-colis-dans-mon-suivi/" target="_blank" rel="noopener noreferrer">Source · FAQ Mondial Relay ↗</a>';
+    q('h3').after(example);
+  }
   const labels=panel.querySelectorAll('.lew-process span');
   [labels[0],labels[1],labels[3]].forEach((el,i)=>el.textContent=steps[i]);
   q('.copy').textContent=steps[3];
