@@ -9,7 +9,7 @@ const cases=[
     'Croiser les disponibilités du bien et de l’agent.',
     'Vous confirmez le créneau avant l’envoi.',
     'Bonjour Léa, le T3 de Lille est disponible à la visite jeudi à 17 h ou vendredi à 12 h. Quel créneau vous conviendrait ?'],
-  ['Transport',/colis|transport|livraison express|logistique|parcel|freight|logistics|expedition/,
+  ['Transport',/colis|transporteur|transport de |^transport$|livraison express|logistique|parcel|freight|mondial relay|inpost|logistics|expedition/,
     'Répondre aux demandes de suivi de colis',
     'Extraire la référence du message client.',
     'Vérifier le dernier événement chez le transporteur.',
@@ -48,18 +48,20 @@ const cases=[
 ];
 
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+import {project,searchCard} from '/project.js';
 import {bubble,suggestions,scrollToLatest} from '/direction.js';
 const preview=$('#preview'), composer=$('#composer'), input=$('#composer input');
 let pending,current,brief='';
 const sectors=()=>suggestions(cases.map(item=>item[0]),answer);
-const followups=()=>suggestions(['Voir les étapes','Voir le brouillon','En parler à Louis','Autre métier'],answer);
+const followups=()=>suggestions(['Autre métier','En parler à Louis'],answer);
 function present(item,source,generated=false){
   current=item;
   brief=source;
-  bubble((generated?'Suggestion IA':'Exemple fictif')+' · '+item[0],'note');
-  bubble('Voici une piste : '+item[2].replace(/^./,c=>c.toLowerCase())+'. '+item[5]);
-  bubble(item[6],'draft');
+  const panel=project(item,source,generated);
+  $('#thread').append(panel);
   followups();
+  panel.scrollIntoView({block:'start'});
+
 }
 
 async function answer(raw){
@@ -87,20 +89,37 @@ async function answer(raw){
     }
   }
   const exact=cases.find(c=>normalize(c[0])===normalize(value));
-  if(exact)return present(exact,value);
+
   const web=/^https?:\/\/|^[^\s]+\.[a-z]{2,}(?:[/?#]|$)/i.test(value);
   let context=value,source=value;
   if(current&&!web) context=(brief+' — '+value).slice(-200);
   pending=new AbortController();
   const {signal}=pending;
-  const waiting=bubble(web?'Je consulte votre page publique…':'Je cherche un cas adapté…','incoming waiting');
+  const search=searchCard(value,web);
+  $('#thread').append(search.card);
+  scrollToLatest();
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:520));
   suggestions([]);
   composer.querySelector('button').disabled=true;
   let scenario;
   try{
+    const first=pause();
+    if(exact&&!web){
+      await first;
+      if(signal.aborted)return;
+      search.done({});
+      await pause();
+      if(!signal.aborted)present(exact,value);
+      return;
+    }
     const response=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(web?{site:value}:{activity:context}),signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
     if(!response.ok)throw Error();
     const data=await response.json();
+    await first;
+    if(signal.aborted)return;
+    search.done(data);
+    await pause();
+    if(signal.aborted)return;
     context=data.context;
     source=web?[data.host,data.title].filter(Boolean).join(' · '):context;
     scenario=data.scenario;
@@ -112,7 +131,7 @@ async function answer(raw){
       return;
     }
   }finally{
-    waiting.remove();
+    search.card.remove();
     if(!signal.aborted){
       pending=null;
       composer.querySelector('button').disabled=false;
@@ -120,7 +139,7 @@ async function answer(raw){
   }
   if(signal.aborted)return;
   if(scenario)return present([scenario[0],null,...scenario.slice(1)],source,true);
-  const item=cases.find(c=>c[1].test(normalize(web?context:value)));
+  const item=(web&&cases.find(c=>c[1].test(normalize(source))))||cases.find(c=>c[1].test(normalize(web?context:value)));
   if(item)return present(item,source);
   if(current){
     bubble('Cette démo guidée peut détailler les étapes ou préparer un e-mail pour Louis. Pour un autre exemple, indiquez un métier.');
