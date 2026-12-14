@@ -206,7 +206,7 @@ The launch confirmation checks that Git and Codex can start on the worker. If ei
 ### Public Lew demo
 
 The French prospect page lives at / and the desktop at /workspace. The public
-POST /analyze route uses only a supplied activity or a public HTTPS homepage.
+POST /analyze route uses only a supplied activity or a public HTTPS homepage and up to two linked business pages.
 No credentials from the desktop are used. Sector examples work without a model.
 
 For tailored scenarios, set LEW_DEMO_ENDPOINT (full trusted OpenAI-compatible

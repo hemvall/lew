@@ -31,3 +31,14 @@ test('optional scenario generation validates output and degrades gracefully',asy
   assert.equal(await generate('École',mock),null);
   assert.equal(await generate('École',async()=>{throw Error();}),null);
 });
+
+import {businessLinks} from '../landing/analyze.mjs';
+import {gains} from '../landing/site/project.js';
+test('site discovery limits business pages to two unique local links',()=>{
+  const html=['/login','https://other.example/services','/services?delete=true','/services','/services#top','/fr/solutions','/about'].map(h=>'<a href="'+h+'">').join('');
+  assert.deepEqual(businessLinks(html,new URL('https://example.com')).map(u=>u.pathname),['/services','/fr/solutions']);
+});
+test('annual ROI accounts for deployment and operating costs',()=>{
+  assert.deepEqual(gains([400,6,35,3000,100]),{hours:40,gross:16800,net:12600,roi:300});
+  assert.equal(gains([300,4,35,0,0]).roi,null);
+});

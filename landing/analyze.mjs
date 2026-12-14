@@ -19,7 +19,7 @@ export function homepage(value) {
   return new URL('https://'+url.hostname);
 }
 
-export async function inspect(url, signal, hops=0) {
+export async function inspect(url, signal, hops=0,follow=true) {
   if(hops>3 || url.protocol!=='https:' || url.port || url.username || url.password) throw Error('Redirect');
   const ip=(await resolve4(url.hostname)).find(publicIP);
   if(!ip) throw Error('No public address');
@@ -29,6 +29,7 @@ export async function inspect(url, signal, hops=0) {
   });
   if([301,302,303,307,308].includes(response.statusCode)){
     response.destroy();
+    if(!follow)throw Error('Secondary redirect');
     return inspect(new URL(response.headers.location,url),signal,hops+1);
   }
   if(response.statusCode!==200 || !response.headers['content-type']?.includes('text/html')){
@@ -41,7 +42,18 @@ export async function inspect(url, signal, hops=0) {
     html+=chunk;
     if(html.length>350000) break;
   }
-  return summarize(html,url.hostname);
+  const result=summarize(html,url.hostname);
+  result.pages=[url.pathname];
+  if(follow){
+    const urls=businessLinks(html,url);
+    const extra=await Promise.allSettled(urls.map(link=>inspect(link,AbortSignal.any([signal,AbortSignal.timeout(3200)]),0,false)));
+    for(const entry of extra){
+      if(entry.status!=='fulfilled'||result.pages.includes(entry.value.pages[0]))continue;
+      result.pages.push(entry.value.pages[0]);
+      result.context=result.context.slice(0,result.pages.length===2?2100:3300)+' '+entry.value.context.slice(0,1199);
+    }
+  }
+  return result;
 }
 
 export function summarize(html,host) {
@@ -51,4 +63,18 @@ export function summarize(html,host) {
   const title=plain(clean.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'').slice(0,100);
   const description=clean.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)/i)?.[1]||'';
   return {host,title,context:(title+' '+description+' '+plain(clean)).slice(0,4500)};
+}
+
+export function businessLinks(html,base){
+  const paths=new Map();
+  for(const [,href] of html.matchAll(/<a\b[^>]*?\shref\s*=\s*["']([^"'<>]{1,250})["']/gi)){
+    let link;
+    try{link=new URL(href,base);}catch{continue;}
+    if(link.origin!==base.origin||link.username||link.password||link.search||link.pathname===base.pathname)continue;
+    if(!/\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:nos-|our-)?(?:solutions?|services?|metiers?|activites?|offres?|produits?|products?|about|a-propos|expertises?|qui-sommes-nous|livraison|expedition)\/?$/i.test(link.pathname))continue;
+    link.hash='';
+    paths.set(link.pathname,link);
+    if(paths.size===2)break;
+  }
+  return [...paths.values()];
 }
