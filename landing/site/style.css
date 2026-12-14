@@ -12,21 +12,6 @@
 #examples{justify-self:start;background:none;color:#6045a5;font-size:14px;font-weight:600;padding:0}
 #examples:hover,#handoff:hover{text-decoration:underline}
 .hero__content{background:radial-gradient(ellipse at 38% 58%,#ece5ff88,transparent 58%)}
-#preview{width:min(590px,93vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(20px,4vw,36px);color:#fafaff;border:2px solid transparent;border-radius:30px;background:linear-gradient(145deg,#211f2a,#111115 60%) padding-box,conic-gradient(#9c8bff,#55bdfa,#58e4ca,#ffdb8d,#f99989,#9c8bff) border-box;box-shadow:0 0 55px #b19aff88,0 30px 90px #0e091b6b}
-#preview::backdrop{background:#16102277;backdrop-filter:blur(8px)}
-#preview-title{display:flex;align-items:center;gap:10px;font-size:16px}
-#dismiss{float:right;background:none;color:white;font-size:26px!important;line-height:1;padding:0 6px}
-#status,#preview small{color:#c8c3d6;overflow-wrap:anywhere}
-#status{margin:18px 0;font-size:15px}
-#choices{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
-#choices button{padding:7px 12px;border-radius:20px;background:#ffffff13;color:white;font-size:13px}
-#choices button[aria-pressed=true],#choices button:hover{background:#ded3ff;color:#241e33}
-#title{font-size:clamp(24px,4vw,31px);line-height:1.13;letter-spacing:-.04em;margin:12px 0 20px}
-#result ol{padding-left:22px;list-style:decimal}
-#result li{margin:9px 0}
-#result li::marker,#handoff{color:#cebaff;font-weight:600}
-#preview .output{background:#ffffff0e;padding:16px;margin:20px 0;border-radius:16px;font-size:15px}
-#draft{margin:6px 0 0;color:#ddd9ea}
 @media(max-width:700px){#go{padding:12px 14px}#lew-demo .lew-neon__label{padding-left:12px}#lew-demo{margin:24px auto;text-align:left}}
 @media(min-width:701px){
  .hero > .wrap.hero__copy{height:auto!important;max-height:none!important}
@@ -36,9 +21,9 @@
 }
 
 /* Shared identity and primary action */
-.brand img.lew-logo-img,#preview-title img,.sample-head img{width:42px!important;height:42px!important;object-fit:contain;flex:none;border-radius:22%;margin:0!important;transform:none!important}
+.brand img.lew-logo-img,#preview-title img{width:42px!important;height:42px!important;object-fit:contain;flex:none;border-radius:22%;margin:0!important;transform:none!important}
 .brand .lew-brand{font-size:30px!important;letter-spacing:-.055em}
-.site-nav .lew-neon,.hero .lew-value,.sample{display:none!important}
+.site-nav .lew-neon,.hero .lew-value{display:none!important}
 .hero .hero__content{align-content:center!important;gap:24px!important;padding-block:64px!important}
 .hero .hero__lead{max-width:510px!important;line-height:1.55!important;margin:0!important}
 .hero .hero__content .h1{font-size:clamp(38px,4.35vw,76px)!important;letter-spacing:-.06em!important;line-height:1.04!important;margin:0!important}
@@ -46,27 +31,11 @@
 #examples{font-size:14px}
 #hint{font-size:12px}
 #lew-demo input{color:#141418}
-.hero .hero__visual--lew .lew-glass,.hero .lew-links{display:none!important}
-.hero .hero__visual--lew .lew-glass--actions{display:block!important}
 @media(min-width:901px){
  .hero > .wrap.hero__copy{min-height:clamp(620px,78svh,825px)!important}
  .hero .hero__content{width:49%!important}
  .hero .hero__visual--lew{left:49%!important}
- [data-direction=studio] .hero .hero__visual--lew{inset:30px 4vw 30px 51%!important;border-radius:32px;overflow:hidden;box-shadow:0 12px 55px #a38be04a}
- [data-direction=studio] .hero .hero__visual--lew:before,[data-direction=studio] .hero .hero__visual--lew:after{display:none!important}
 }
-[data-direction=demo] .hero{background:radial-gradient(ellipse at 74% 52%,#dcd0ff,transparent 47%),#fbfaff}
-[data-direction=demo] .hero .hero__visual--lew{display:grid!important;place-items:center;isolation:isolate;background:none!important}
-[data-direction=demo] .hero__visual--lew:before,[data-direction=demo] .hero__visual--lew:after,[data-direction=demo] #lewScene{display:none!important}
-[data-direction=demo] .sample{display:block!important;position:relative;z-index:3;pointer-events:auto;background:white;width:min(87%,490px);border:1px solid #19142614;border-radius:26px;padding:26px;box-shadow:0 22px 65px #5e4d8c20;font-size:16px;line-height:1.5;color:#191821}
-.sample-head{display:flex;align-items:center;gap:10px;font-weight:700}
-.sample small{font-size:13px;font-weight:550;color:#635f71}
-.sample-head small{margin-left:auto}
-.sample .message,.sample .reply{padding:18px;border-radius:18px;background:#f6f6f8;margin:20px 0}
-.sample .reply{background:#f1edff}
-.sample p{margin:6px 0 0}
-.trace{color:#505061;font-size:14px;line-height:1.9}
-#transport-example{border:0;background:none;color:#54379b;font:inherit;font-weight:600;cursor:pointer}
 [data-direction=immersion] .hero{background:#10101b}
 [data-direction=immersion] .hero .hero__content{background:radial-gradient(ellipse at 50% 70%,#32265388,transparent 72%);color:white;position:relative;z-index:3}
 [data-direction=immersion] .hero #heroTitle,[data-direction=immersion] #examples{color:white}
@@ -78,8 +47,6 @@
  .hero .hero__content{width:100%!important;max-width:620px!important;margin:auto!important;padding:42px 5vw 30px!important;gap:18px!important}
  .hero .hero__visual--lew{position:relative!important;inset:auto!important;width:100%!important;height:clamp(320px,80vw,480px)!important;margin:0!important}
  .hero .hero__visual--lew:before,.hero .hero__visual--lew:after{display:none!important}
- [data-direction=demo] .hero .hero__visual--lew{height:auto!important;min-height:0!important;padding-bottom:32px!important}
- [data-direction=demo] .sample{padding:18px;width:90%}
  #lew-demo{margin:0}
  .brand img.lew-logo-img{width:34px!important;height:34px!important}
  #go{padding:12px}
@@ -87,7 +54,46 @@
 .site-nav .brand{gap:10px!important}
 .site-nav .brand .lew-brand{margin:0!important}
 @media(max-width:900px){
- .hero .hero__visual--lew .lew-glass--actions{display:none!important}
  .hero .hero__content{display:grid!important;grid-template-rows:auto!important}
  .hero .hero__content .h1{font-size:clamp(31px,9vw,46px)!important}
 }
+/* Keep the animated connections above the dark edge fade. */
+.hero .hero__visual--lew #lewScene .lew-glass{display:block!important;z-index:5}
+.hero #lewScene .lew-links{display:block!important;opacity:1!important}
+@media(max-width:1150px){
+ .hero #lewScene .lew-glass{zoom:.78}
+}
+@media(max-width:700px){
+ .hero #lewScene .lew-glass{zoom:.54}
+ .hero #lewScene .lew-glass--knowledge{left:6%!important;top:18%!important;width:26%!important}
+ .hero #lewScene .lew-glass--models{left:38%!important;top:3%!important;width:24%!important}
+ .hero #lewScene .lew-glass--tools{right:2%!important;top:11%!important;width:26%!important}
+ .hero #lewScene .lew-glass--actions{bottom:3%!important;right:2%!important;width:32%!important}
+}
+#preview{width:min(510px,94vw);height:min(675px,92dvh);max-height:96dvh;padding:0;border:1px solid #fff9;border-radius:32px;background:white;color:#101014;box-shadow:0 20px 85px #08071866,0 0 42px #baa4ff55;margin:auto;overflow:hidden;font:15px/1.4 -apple-system,BlinkMacSystemFont,Inter,sans-serif}
+#preview[open]{display:flex;flex-direction:column}
+#preview::backdrop{background:#12102269;backdrop-filter:blur(10px)}
+body:has(#preview[open]){overflow:hidden}
+.chat-head{position:relative;text-align:center;padding:12px;background:linear-gradient(165deg,#f3efff,#fafafa);border-bottom:1px solid #0001}
+#preview-title{display:grid;justify-items:center;gap:4px;font-size:15px}
+.chat-head small,.note{font-size:12px;color:#666673}
+#preview #dismiss{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:#0001;color:#484850;font-size:23px}
+#thread{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 16px}
+#thread p{width:fit-content;max-width:83%;margin:0 0 10px;padding:10px 15px;border-radius:21px 21px 21px 5px;background:#ededf1;white-space:pre-line;overflow-wrap:anywhere}
+#thread .outgoing{margin-left:auto;background:#087afa;color:white;border-radius:21px 21px 5px}
+#thread .note{margin:14px auto 10px;background:none;padding:0}
+#thread .draft:before{display:block;content:'Brouillon fictif';font-size:12px;font-weight:650;color:#5d5d69;margin-bottom:4px}
+#thread a{display:block;color:#005aba;margin-top:8px;font-weight:600}
+#choices{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:thin}
+#preview #choices button{white-space:nowrap;border:1px solid #c0dcff;color:#0066c9;background:white;border-radius:24px;padding:7px 12px;font-size:14px}
+#preview #choices button:hover{background:#ecf4ff}
+#composer{display:flex;border:1px solid #c9c9d1;border-radius:26px;margin:4px 14px 16px;padding:5px 5px 5px 15px;align-items:center}
+#composer:focus-within{border-color:#1681ff}
+#composer input{flex:1;min-width:0;font:inherit;font-size:16px;border:none;outline:none}
+#preview #composer button{background:#087afa;border-radius:50%;width:34px;height:34px;color:white;font-size:24px}
+#preview #composer button:disabled{opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+ #thread p,#preview[open]{animation:chat-in .24s ease-out}
+ @keyframes chat-in{from{opacity:0;transform:translateY(7px)}}
+}
+.hero #lewScene .lew-link{stroke:#bcd8ff!important;stroke-width:1.75!important;stroke-dasharray:3 7!important}

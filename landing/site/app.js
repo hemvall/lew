@@ -48,101 +48,113 @@ const cases=[
 ];
 
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const statusLine=$('#status');
-let pending;
-function show(item,source,mode,focus=true){
-  $('#result').hidden=false;
-  const [name,,title,...steps]=item;
-  $('#source').textContent=source;
-  $('#mode').textContent=mode;
-  $('#title').textContent=title;
-  $('#draft').textContent=steps.pop();
-  $('#result ol').replaceChildren(...steps.map(step=>{
-    const li=document.createElement('li');
-    li.textContent=step;
-    return li;
-  }));
-  $('#handoff').href='mailto:pro.louis.serrano@gmail.com?subject='+encodeURIComponent('Projet IA — '+name)+'&body='+encodeURIComponent('Bonjour Louis,\n\nJe souhaite étudier ce scénario avec vous.\n'+source+'\n'+title+'\n'+steps.join('\n')+'\n\nNos outils et contraintes : ');
-  for(const button of $('#choices').children) button.setAttribute('aria-pressed',String(button.textContent===name));
-  const result=$('#result');
-  if(focus){
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      $('#result').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320});
-    if(matchMedia('(max-width:900px)').matches) result.focus();
-  }
+import {bubble,suggestions,scrollToLatest} from '/direction.js';
+const preview=$('#preview'), composer=$('#composer'), input=$('#composer input');
+let pending,current,brief='';
+const sectors=()=>suggestions(cases.map(item=>item[0]),answer);
+const followups=()=>suggestions(['Voir les étapes','Voir le brouillon','En parler à Louis','Autre métier'],answer);
+function present(item,source,generated=false){
+  current=item;
+  brief=source;
+  bubble((generated?'Suggestion IA':'Exemple fictif')+' · '+item[0],'note');
+  bubble('Voici une piste : '+item[2].replace(/^./,c=>c.toLowerCase())+'. '+item[5]);
+  bubble(item[6],'draft');
+  followups();
 }
-function reset(){
-  pending?.abort();
-  $('#go').disabled=false;
-  $('#go').textContent='Essayer →';
-}
-for(const item of cases){
-  const button=document.createElement('button');
-  button.textContent=item[0];
-  button.onclick=()=>{
-    reset();
-    $('#site').value='';
-    statusLine.textContent='Exemple fictif, à adapter à vos outils.';
-    show(item,item[0],'Exemple métier');
-  };
-  $('#choices').append(button);
-}
-show(cases[0],'Immobilier','Exemple métier',false);
-const preview=$('#preview');
-$('#dismiss').onclick=()=>preview.close();
-preview.onclose=()=>reset();
-$('#examples').onclick=()=>{
-  statusLine.textContent='Choisissez un métier pour voir un exemple fictif.';
-  show(cases[0],'Immobilier','Exemple métier',false);
-  preview.showModal();
-};
-$('#lew-demo').onsubmit=async event=>{
-  event.preventDefault();
-  reset();
-  $('#result').hidden=true;
-  statusLine.textContent='Saisissez un site ou une activité.';
-  preview.showModal();
-  const value=$('#site').value.trim();
-  let context=value,source=value;
-  const web=/^https?:\/\/|^[^\s]+\.[a-z]{2,}(?:[/?#]|$)/i.test(value);
-  if(value){
-    pending=new AbortController();
-    const {signal}=pending;
-    $('#go').disabled=true;
-    $('#go').textContent='Lecture…';
-    statusLine.textContent=web?'Lecture de la page publique et recherche de votre activité…':'Recherche d’un scénario pour votre métier…';
-    try{
-      const response=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(web?{site:value}:{activity:value}),signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
-      if(!response.ok) throw Error();
-      const data=await response.json();
-      context=data.context;
-      if(web)source=[data.host,data.title].filter(Boolean).join(' · ');
-      if(data.scenario){
-        const [sector,...details]=data.scenario;
-        statusLine.textContent='Suggestion IA à vérifier ensemble. Le brouillon est fictif.';
-        show([sector,null,...details],source,'Suggestion IA · '+sector);
-        return;
-      }
-    }catch{
-      if(signal.aborted)return;
-      if(web){
-      statusLine.textContent='Page inaccessible. Saisissez votre métier ou choisissez un exemple ci-dessous.';
-      return;
-      }
-    }finally{if(!signal.aborted)reset();}
-  }
-  const item=cases.find(c=>c[1].test(normalize(context)));
-  if(!item){
-    statusLine.textContent='Activité non reconnue. Choisissez le métier le plus proche ci-dessous.';
-    return;
-  }
-  statusLine.textContent='Scénario indicatif pour votre secteur. Les données du brouillon sont fictives.';
-  show(item,source,(web?'Secteur estimé · ':'Exemple · ')+item[0]);
-};
 
-$('#transport-example').onclick=()=>{
-  reset();
-  statusLine.textContent='Exemple fictif, à adapter à vos outils.';
-  show(cases[1],'Transport','Exemple métier',false);
+async function answer(raw){
+  const value=raw.trim();
+  if(!value)return;
+  bubble(value,'outgoing');
+  if(current){
+    if(/^(voir les étapes|étapes|comment)/i.test(value))
+      return bubble(current.slice(3,6).map((s,i)=>(i+1)+'. '+s).join('\n\n'));
+    if(/^(voir le brouillon|brouillon)/i.test(value))return bubble(current[6],'draft');
+    if(/^(en parler à louis|contact)/i.test(value)){
+      const message=bubble('Je vous ai préparé un résumé à envoyer à Louis.');
+      const link=document.createElement('a');
+      link.textContent='Ouvrir mon e-mail ↗';
+      link.href='mailto:pro.louis.serrano@gmail.com?subject='+encodeURIComponent('Projet IA — '+current[0])+'&body='+encodeURIComponent('Bonjour Louis,\n\nJe souhaite étudier ce scénario avec vous.\n'+brief+'\n'+current.slice(2,6).join('\n'));
+      message.append(link);
+      scrollToLatest();
+      return;
+    }
+    if(value==='Autre métier'){
+      current=null;
+      bubble('Quel métier voulez-vous explorer ?');
+      sectors();
+      return;
+    }
+  }
+  const exact=cases.find(c=>normalize(c[0])===normalize(value));
+  if(exact)return present(exact,value);
+  const web=/^https?:\/\/|^[^\s]+\.[a-z]{2,}(?:[/?#]|$)/i.test(value);
+  let context=value,source=value;
+  if(current&&!web) context=(brief+' — '+value).slice(-200);
+  pending=new AbortController();
+  const {signal}=pending;
+  const waiting=bubble(web?'Je consulte votre page publique…':'Je cherche un cas adapté…','incoming waiting');
+  suggestions([]);
+  composer.querySelector('button').disabled=true;
+  let scenario;
+  try{
+    const response=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(web?{site:value}:{activity:context}),signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    context=data.context;
+    source=web?[data.host,data.title].filter(Boolean).join(' · '):context;
+    scenario=data.scenario;
+  }catch{
+    if(signal.aborted)return;
+    if(web){
+      bubble('Je n’ai pas pu lire cette page. Quel est votre métier ?');
+      sectors();
+      return;
+    }
+  }finally{
+    waiting.remove();
+    if(!signal.aborted){
+      pending=null;
+      composer.querySelector('button').disabled=false;
+    }
+  }
+  if(signal.aborted)return;
+  if(scenario)return present([scenario[0],null,...scenario.slice(1)],source,true);
+  const item=cases.find(c=>c[1].test(normalize(web?context:value)));
+  if(item)return present(item,source);
+  if(current){
+    bubble('Cette démo guidée peut détailler les étapes ou préparer un e-mail pour Louis. Pour un autre exemple, indiquez un métier.');
+    followups();
+  }else{
+    bubble('Pouvez-vous préciser votre métier ou choisir un exemple ?');
+    sectors();
+  }
+}
+
+function openChat(value){
+  current=null;
+  input.value='';
+  $('#thread').replaceChildren();
   preview.showModal();
+  bubble('Bonjour, je suis Lew. Quel métier ou site souhaitez-vous explorer ?');
+  if(value.trim())answer(value);
+  else sectors();
+}
+$('#dismiss').onclick=()=>preview.close();
+preview.onclose=()=>{
+  pending?.abort();
+  pending=null;
+  composer.querySelector('button').disabled=false;
+};
+$('#examples').onclick=()=>openChat('');
+$('#lew-demo').onsubmit=event=>{
+  event.preventDefault();
+  openChat($('#site').value);
+};
+composer.onsubmit=event=>{
+  event.preventDefault();
+  if(pending||!input.value.trim())return;
+  answer(input.value);
+  input.value='';
+  input.focus();
 };

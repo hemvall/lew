@@ -1,14 +1,28 @@
-const direction = new URLSearchParams(location.search).get('version');
-document.documentElement.dataset.direction = ['demo','immersion'].includes(direction) ? direction : 'studio';
-document.addEventListener('DOMContentLoaded',()=>{
-  const title=document.querySelector('#heroTitle');
-  const lead=document.querySelector('.hero__lead');
-  if(direction==='demo'){
-    title.innerHTML='Une demande client.<br><span class="soft">Une réponse prête.</span>';
-    lead.textContent='Lew consulte vos outils et prépare une réponse pour votre équipe. Découvrez comment je peux adapter ce fonctionnement à votre métier.';
+// Keep the most recent exchange visible when the mobile keyboard resizes.
+const thread = document.querySelector('#thread');
+export function scrollToLatest(){
+  thread.scrollTop=thread.scrollHeight;
+}
+new ResizeObserver(scrollToLatest).observe(thread);
+
+export function bubble(text,kind='incoming'){
+  const node=document.createElement('p');
+  node.className=kind;
+  node.textContent=text;
+  thread.append(node);
+  scrollToLatest();
+  return node;
+}
+
+export function suggestions(labels,select){
+  const choices=document.querySelector('#choices');
+  choices.replaceChildren();
+  for(const label of labels){
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=()=>select(label);
+    choices.append(button);
   }
-  if(direction==='immersion'){
-    title.innerHTML='Mettez l’IA au travail.<br><span class="soft">Gardez la main.</span>';
-    lead.textContent='Je conçois des agents IA qui lisent vos demandes, consultent vos données et préparent les prochaines actions dans vos outils.';
-  }
-});
+  choices.scrollLeft=0;
+  scrollToLatest();
+}

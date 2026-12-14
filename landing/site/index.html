@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="no-js">
+<html data-direction="immersion" lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/home.css?v=10">
 <link rel="icon" type="image/png" sizes="1254x1254" href="/assets/lew-icon.png">
 <link rel="apple-touch-icon" href="/assets/lew-icon.png">
-<script src="/direction.js"></script>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Louis Serrano","jobTitle":"AI Engineer & DevOps","email":"mailto:pro.louis.serrano@gmail.com","url":"https://lew.lserrano.dev/","sameAs":["https://github.com/hemvall","https://lserrano.dev/"]}
 </script>
@@ -81,8 +81,8 @@
     <div class="wrap hero__copy">
       <div class="hero__content">
         
-        <h1 class="h1" id="heroTitle">Des agents IA<br><span class="soft">pour votre métier.</span></h1>
-        <p class="lead hero__lead">Je connecte Lew à vos outils pour retrouver les bonnes informations, préparer vos réponses et mettre à jour vos dossiers. Vous validez les actions importantes.</p>
+        <h1 class="h1" id="heroTitle">Mettez l’IA au travail.<br><span class="soft">Gardez la main.</span></h1>
+        <p class="lead hero__lead">Je conçois des agents IA qui lisent vos demandes, consultent vos données et préparent les prochaines actions dans vos outils.</p>
         <form id="lew-demo">
           <label for="site">Quelle tâche confier à Lew ?</label>
           <div class="btn lew-neon"><span class="lew-neon__halo"></span><span class="lew-neon__border"></span>
@@ -93,13 +93,6 @@
         <div class="lew-value"><span><span class="lew-value__icon lew-value__icon--knowledge" aria-hidden="true"></span><b>RAG &amp; connaissance</b><small>retrouver et exploiter le bon contexte</small></span><span><span class="lew-value__icon lew-value__icon--robot" aria-hidden="true"></span><b>Agents métier</b><small>raisonner, décider et utiliser vos outils</small></span><span><span class="lew-value__icon lew-value__icon--automation" aria-hidden="true"></span><b>Automatisations</b><small>faire circuler le travail sans copier-coller</small></span></div><p class="hero__id"><strong>LEW</strong> · RAG · agents · automatisations · conçu et intégré par Louis Serrano</p>
       </div>
       <div class="hero__visual hero__visual--lew">
-        <div class="sample">
-          <div class="sample-head"><img src="/assets/lew-icon.png" width="36" height="36" alt=""> Lew <small>Exemple · Transport</small></div>
-          <div class="message"><small>Message reçu · Camille</small><p>Bonjour, où en est mon colis 4521 ?</p></div>
-          <div class="trace">✓ &nbsp; Commande retrouvée<br>✓ &nbsp; Suivi du transporteur consulté</div>
-          <div class="reply"><small>Brouillon à valider</small><p>Bonjour Camille, votre colis est arrivé au dépôt de Lille ce matin. La date de livraison reste à confirmer.</p></div>
-          <button type="button" id="transport-example">Voir les étapes de l’agent ↗</button>
-        </div>
         <div class="lew-scene" id="lewScene" aria-label="Lew orchestre les connaissances, les modèles IA et les outils métier">
           <img class="lew-scene__image" src="/assets/lew-office-corrected.png" alt="Lew au travail dans un bureau, devant son ordinateur">
           
@@ -708,16 +701,15 @@
 <script src="/lew-hero.js?v=6" defer></script>
 
 <dialog id="preview" aria-labelledby="preview-title">
-<button id="dismiss" aria-label="Fermer">×</button>
-<strong id="preview-title"><img src="/assets/lew-icon.png" alt="" width="45"> Lew · Démo métier</strong>
-<p id="status" role="status"></p>
-<div id="choices"></div>
-<div id="result" tabindex="-1">
-<small id="mode"></small> <small id="source"></small>
-<h2 id="title"></h2><ol></ol>
-<div class="output"><b>Exemple de brouillon</b><p id="draft"></p></div>
-<a id="handoff">Étudier ce scénario avec Louis ↗</a>
-</div></dialog>
+<div class="chat-head">
+  <button id="dismiss" aria-label="Fermer">×</button>
+  <strong id="preview-title"><img src="/assets/lew-icon.png" alt="">Lew</strong>
+  <small>Démo métier</small>
+</div>
+<div id="thread" role="log" aria-label="Conversation avec Lew"></div>
+<div id="choices" aria-label="Suggestions"></div>
+<form id="composer"><input aria-label="Message à Lew" required maxlength="200" placeholder="Votre métier ou votre site…" autocomplete="off"><button aria-label="Envoyer" type="submit">↑</button></form>
+</dialog>
 <script type="module" src="/landing/app.js"></script>
 </body>
 </html>
