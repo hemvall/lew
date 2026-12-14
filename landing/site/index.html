@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="no-js">
+<html data-direction="immersion" lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,8 +17,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds.css?v=8">
 <link rel="stylesheet" href="/home.css?v=10">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=7">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+<link rel="icon" type="image/png" sizes="1024x1024" href="/assets/lew-black.png">
+<link rel="icon" type="image/png" sizes="1024x1024" media="(prefers-color-scheme: dark)" href="/assets/lew-white.png">
+<link rel="apple-touch-icon" href="/assets/lew-black.png">
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Louis Serrano","jobTitle":"AI Engineer & DevOps","email":"mailto:pro.louis.serrano@gmail.com","url":"https://lew.lserrano.dev/","sameAs":["https://github.com/hemvall","https://lserrano.dev/"]}
 </script>
@@ -58,7 +60,7 @@
 <header class="site-nav" data-nav>
   <canvas class="site-nav__life" id="lifeField" aria-hidden="true"></canvas>
   <div class="wrap site-nav__inner">
-    <a class="brand" href="/" aria-label="Lew par Louis Serrano, accueil"><img class="lew-logo-img" src="/assets/lew-logo.png?v=7" alt="" width="38" height="29"><span class="lew-brand">LEW</span><small class="lew-by">by Louis Serrano</small></a>
+    <a class="brand" href="/" aria-label="Lew par Louis Serrano, accueil"><img class="lew-logo-img" src="/assets/lew-black.png" alt="" width="42" height="42"><span class="lew-brand">LEW</span><small class="lew-by">by Louis Serrano</small></a>
     <nav class="site-nav__links" aria-label="Navigation principale">
       <a href="/#cas">Cas d’usage</a><a href="/#methode">Méthode</a><a href="/#apropos">À propos</a><a href="/#faq">FAQ</a><a class="btn lew-neon" href="#site"><span class="lew-neon__halo" aria-hidden="true"></span><span class="lew-neon__border" aria-hidden="true"></span><span class="lew-neon__label">Essayer un agent</span></a>
     </nav>
@@ -80,12 +82,12 @@
     <div class="wrap hero__copy">
       <div class="hero__content">
         
-        <h1 class="h1" id="heroTitle">Mettez l’IA au travail.<br><span class="soft">Lew s’occupe<span class="hero-title-break"></span> du reste.</span></h1>
-        <p class="lead hero__lead">Pour vos équipes ou les clients de votre agence, Lew retrouve les bonnes informations, traite les demandes entrantes et prépare les actions dans vos outils. Des agents IA sur mesure, avec votre validation aux moments clés.</p>
+        <h1 class="h1" id="heroTitle">Mettez l’IA au travail.<br><span class="soft">Gardez la main.</span></h1>
+        <p class="lead hero__lead">Je conçois des agents IA qui lisent vos demandes, consultent vos données et préparent les prochaines actions dans vos outils.</p>
         <form id="lew-demo">
           <label for="site">Quelle tâche confier à Lew ?</label>
           <div class="btn lew-neon"><span class="lew-neon__halo"></span><span class="lew-neon__border"></span>
-          <div class="lew-neon__label"><input required maxlength="200" id="site" placeholder="Votre site ou votre métier" aria-describedby="hint"><button id="go">Essayer →</button></div></div>
+          <div class="lew-neon__label"><input required maxlength="200" id="site" placeholder="Votre site ou votre métier" aria-describedby="hint"><button id="go">Découvrir →</button></div></div>
           <small id="hint">Lew peut analyser votre page publique ou votre métier avec l’IA.</small>
           <button type="button" id="examples">Explorer les exemples métier ↗</button>
         </form>
@@ -685,7 +687,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
-      <div><a class="brand" href="/"><img class="lew-logo-img" src="/assets/lew-logo.png?v=7" alt="" width="42" height="32"><span class="lew-brand">LEW</span></a><p>Automatisations et assistants IA reliés à vos outils. En direct ou en marque blanche.</p></div>
+      <div><a class="brand" href="/"><img class="lew-logo-img" src="/assets/lew-black.png" alt="" width="42" height="42"><span class="lew-brand">LEW</span></a><p>Automatisations et assistants IA reliés à vos outils. En direct ou en marque blanche.</p></div>
       <div><h3>Site</h3><ul><li><a href="/#cas">Cas d’usage</a></li><li><a href="/#methode">Méthode</a></li><li><a href="/#faq">FAQ</a></li><li><a href="#site">Essayer un agent</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="mailto:pro.louis.serrano@gmail.com">Email</a></li><li><a href="tel:+33605439893">06 05 43 98 93</a></li><li><a href="https://github.com/hemvall" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://lserrano.dev/">Portfolio ↗</a></li></ul></div>
     </div>
@@ -700,16 +702,15 @@
 <script src="/lew-hero.js?v=6" defer></script>
 
 <dialog id="preview" aria-labelledby="preview-title">
-<button id="dismiss" aria-label="Fermer">×</button>
-<strong id="preview-title"><img src="/assets/lew-logo.png" alt="" width="45"> Lew · Démo métier</strong>
-<p id="status" role="status"></p>
-<div id="choices"></div>
-<div id="result" tabindex="-1">
-<small id="mode"></small> <small id="source"></small>
-<h2 id="title"></h2><ol></ol>
-<div class="output"><b>Exemple de brouillon</b><p id="draft"></p></div>
-<a id="handoff">Étudier ce scénario avec Louis ↗</a>
-</div></dialog>
+<div class="chat-head">
+  <button id="dismiss" aria-label="Fermer">×</button>
+  <strong id="preview-title"><img src="/assets/lew-white.png" alt="">Lew</strong>
+  <small>Démo métier</small>
+</div>
+<div id="thread" role="log" aria-label="Conversation avec Lew"></div>
+<div id="choices" aria-label="Suggestions"></div>
+<form id="composer"><input aria-label="Message à Lew" required maxlength="200" placeholder="Votre métier ou votre site…" autocomplete="off"><button aria-label="Envoyer" type="submit">↑</button></form>
+</dialog>
 <script type="module" src="/landing/app.js"></script>
 </body>
 </html>
