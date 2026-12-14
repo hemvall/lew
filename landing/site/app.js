@@ -14,7 +14,7 @@ const cases=[
     'Extraire la référence du message client.',
     'Vérifier le dernier événement chez le transporteur.',
     'Vous relisez la réponse ou ouvrez une enquête.',
-    'Bonjour Paul, le colis 4521 est arrivé au dépôt de Lille ce matin. La date de livraison reste à confirmer.'],
+    'Bonjour Camille, le colis 4521 est arrivé au dépôt de Lille ce matin. La date de livraison reste à confirmer.'],
   ['Artisanat',/artisan|travaux|renovation|plomb|menuiser|chantier|batiment|electricien|chauffag/,
     'Compléter les demandes avant de chiffrer un devis',
     'Identifier les travaux et les pièces jointes.',
@@ -138,4 +138,11 @@ $('#lew-demo').onsubmit=async event=>{
   }
   statusLine.textContent='Scénario indicatif pour votre secteur. Les données du brouillon sont fictives.';
   show(item,source,(web?'Secteur estimé · ':'Exemple · ')+item[0]);
+};
+
+$('#transport-example').onclick=()=>{
+  reset();
+  statusLine.textContent='Exemple fictif, à adapter à vos outils.';
+  show(cases[1],'Transport','Exemple métier',false);
+  preview.showModal();
 };
