@@ -1,3 +1,4 @@
+import {landing} from './landing/server.mjs';
 import { missionRoutes } from './mission-routes.mjs';
 import { missionContext } from './mission-context.mjs';
 import { attentionItems } from './public/attention-model.js';
@@ -219,6 +220,7 @@ const server=http.createServer(async(req,res)=>{
   const origin=req.headers.origin, expected=`http://${req.headers.host}`;
   const url=new URL(req.url,expected);
   if(req.method!=='GET' && origin && origin!==expected && origin!==`https://${req.headers.host}`) {res.writeHead(403);return res.end();}
+  if((url.pathname==='/' && !url.searchParams.has('app')) || ['/landing/app.js','/landing/style.css','/inter.woff2','/license.txt','/analyze'].includes(url.pathname)) return landing(req,res);
   if(url.pathname.startsWith('/api/')) {
     if(process.env.LEW_ACCESS_TOKEN) {
       const supplied=Buffer.from(req.headers.authorization?.replace(/^Bearer /,'')||''), actual=Buffer.from(process.env.LEW_ACCESS_TOKEN);
@@ -234,7 +236,7 @@ const server=http.createServer(async(req,res)=>{
       const result=await api(req,url.pathname,url.searchParams);res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(result)); }
     catch(e){res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.message}));}return;
   }
-  const allowed={'/':'index.html','/app.js':'app.js','/icons.js':'icons.js','/workspace-model.js':'workspace-model.js','/style.css':'style.css','/manifest.json':'manifest.json','/icon.svg':'icon.svg','/wallpaper.svg':'wallpaper.svg','/mission-ui.js':'mission-ui.js','/avatar-view.js':'avatar-view.js','/vendor/avatar-runtime.js':'vendor/avatar-runtime.js','/vendor/AVATAR-LICENSE.txt':'vendor/AVATAR-LICENSE.txt','/vendor/AJV-LICENSE.txt':'vendor/AJV-LICENSE.txt','/fonts/InterVariable.woff2':'fonts/InterVariable.woff2','/fonts/INTER-LICENSE.txt':'fonts/INTER-LICENSE.txt'};
+  const allowed={'/workspace':'index.html','/':'index.html','/app.js':'app.js','/icons.js':'icons.js','/workspace-model.js':'workspace-model.js','/style.css':'style.css','/manifest.json':'manifest.json','/icon.svg':'icon.svg','/wallpaper.svg':'wallpaper.svg','/mission-ui.js':'mission-ui.js','/avatar-view.js':'avatar-view.js','/vendor/avatar-runtime.js':'vendor/avatar-runtime.js','/vendor/AVATAR-LICENSE.txt':'vendor/AVATAR-LICENSE.txt','/vendor/AJV-LICENSE.txt':'vendor/AJV-LICENSE.txt','/fonts/InterVariable.woff2':'fonts/InterVariable.woff2','/fonts/INTER-LICENSE.txt':'fonts/INTER-LICENSE.txt'};
   allowed['/attention-model.js']='attention-model.js';
   allowed['/studio-ui.js']='studio-ui.js';
   allowed['/studio-visuals.js']='studio-visuals.js';
