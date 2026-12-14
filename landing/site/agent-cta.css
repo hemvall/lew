@@ -1,0 +1,15 @@
+/* Cream pill and twin travelling highlights, inspired by kirako.ai. */
+@property --lew-wave{syntax:"<angle>";inherits:false;initial-value:0deg}
+.btn.lew-neon{position:relative;isolation:isolate;overflow:visible;border:0;border-radius:999px;padding:0!important;background:transparent;color:#11191b;box-shadow:none;min-height:0!important;transform:none}
+.lew-neon__label{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:18px;width:100%;min-height:44px;padding:11px 21px;border-radius:inherit;background:#faf9f5;font-size:14px;font-weight:550;letter-spacing:-.01em;transition:background .2s}
+.lew-neon:hover .lew-neon__label{background:#fff}
+.hero__actions .lew-neon__label{min-height:50px;padding-inline:24px}
+.lew-neon__halo,.lew-neon__border{position:absolute;pointer-events:none;border-radius:inherit;overflow:hidden;background:conic-gradient(#6c5ce766,#0984e366,#00b89466,#ffd93d66,#e1705566,#6c5ce766)}
+.lew-neon__border{inset:-1.5px}
+.lew-neon__halo{inset:-5px;filter:blur(6px);opacity:.7}
+.lew-neon__halo::before,.lew-neon__halo::after,.lew-neon__border::before,.lew-neon__border::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(#6c5ce7,#0984e3,#00b894,#ffd93d,#e17055,#6c5ce7);mask-image:conic-gradient(from var(--lew-wave),transparent 0deg,#000 34deg,transparent 72deg,transparent 360deg);animation:lew-border-wave 13s linear infinite}
+.lew-neon__halo::after,.lew-neon__border::after{mask-image:conic-gradient(from var(--lew-wave),transparent 0deg,transparent 152deg,#000 180deg,transparent 210deg,transparent 360deg);animation-duration:21s}
+.lew-neon:focus-visible{outline:2px solid #0878f9;outline-offset:7px}
+@keyframes lew-border-wave{to{--lew-wave:360deg}}
+
+@media(prefers-reduced-motion:reduce){.lew-neon__halo::before,.lew-neon__halo::after,.lew-neon__border::before,.lew-neon__border::after{animation:none}.lew-neon__label{transition:none}}

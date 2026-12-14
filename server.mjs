@@ -1,4 +1,4 @@
-import {landing} from './landing/server.mjs';
+import {landing,isAsset} from './landing/server.mjs';
 import { missionRoutes } from './mission-routes.mjs';
 import { missionContext } from './mission-context.mjs';
 import { attentionItems } from './public/attention-model.js';
@@ -220,7 +220,7 @@ const server=http.createServer(async(req,res)=>{
   const origin=req.headers.origin, expected=`http://${req.headers.host}`;
   const url=new URL(req.url,expected);
   if(req.method!=='GET' && origin && origin!==expected && origin!==`https://${req.headers.host}`) {res.writeHead(403);return res.end();}
-  if((url.pathname==='/' && !url.searchParams.has('app')) || ['/landing/app.js','/landing/style.css','/inter.woff2','/license.txt','/analyze'].includes(url.pathname)) return landing(req,res);
+  if((url.pathname==='/' && !url.searchParams.has('app')) || (url.pathname!=='/' && isAsset(url.pathname)) || url.pathname==='/analyze') return landing(req,res);
   if(url.pathname.startsWith('/api/')) {
     if(process.env.LEW_ACCESS_TOKEN) {
       const supplied=Buffer.from(req.headers.authorization?.replace(/^Bearer /,'')||''), actual=Buffer.from(process.env.LEW_ACCESS_TOKEN);

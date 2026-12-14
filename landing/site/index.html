@@ -1,50 +1,715 @@
 <!doctype html>
-<html lang="fr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lew — Des agents IA sur mesure avec Louis Serrano</title>
-<meta name="description" content="Découvrez une automatisation adaptée à votre activité et préparez un premier essai avec Louis Serrano, ingénieur IA et DevOps à Lille.">
-<link rel="stylesheet" href="/landing/style.css"><script type="module" src="/landing/app.js"></script>
-</head><body>
-<header><a class="brand" href="/">lew<span>.</span></a>
-<nav><a href="#demo">Démo</a><a href="#projet">Collaboration</a></nav>
-<a class="button" href="mailto:pro.louis.serrano@gmail.com">Contacter Louis ↗</a></header>
-<main>
-<section id="demo">
-<div class="intro">
-<p class="tag">LOUIS SERRANO &nbsp; / &nbsp; IA & AUTOMATISATION</p>
-<h1>Quelle tâche<br>confier à <em>Lew ?</em></h1>
-<p>Je développe des agents IA qui travaillent avec vos outils. Donnez-moi votre site ou votre métier pour découvrir un premier cas d’usage.</p>
-<form><label for="site">Votre site ou votre activité</label>
-<div class="field"><input required maxlength="200" id="site" placeholder="exemple.fr ou artisan"><button class="button" id="go">Essayer →</button></div>
-<small id="status" role="status">La page d’accueil publique ou le métier peut être analysé par IA. Évitez les données confidentielles.</small>
-</form>
-<div id="choices" aria-label="Exemples par métier"></div>
-</div>
-<article id="result" tabindex="-1">
-<div class="bar">
-<svg width="51" height="45" viewBox="0 0 80 70" aria-hidden="true">
-<path fill="#342d39" d="M7 33Q-1 -8 26 12Q40 7 54 12Q81 -8 73 33Z"/>
-<path fill="#aaa0b9" d="M1 43Q9 10 40 10T79 43Q40 86 1 43"/>
-<path fill="#fff9ed" d="M1 43L19 22L40 38L61 22L79 43Q40 89 1 43"/>
-<path fill="#28232c" d="M4 42Q17 16 32 34L40 46L48 34Q63 16 76 42Q59 62 40 47Q21 62 4 42"/>
-<g fill="white"><circle cx="23" cy="39" r="4"/><circle cx="57" cy="39" r="4"/></g>
-<ellipse cx="40" cy="50" rx="6" ry="4"/></svg>
-<strong>Lew</strong><small id="mode"></small></div>
-<div class="body">
-<small id="source"></small>
-<h2 id="title"></h2>
-<ol></ol>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lew — Agents that work. · Louis Serrano</title>
+<meta name="description" content="Lew conçoit et déploie des agents IA sur mesure, connectés à vos outils, vos données et vos équipes. Une offre AI Engineering par Louis Serrano.">
+<link rel="canonical" href="https://lew.lserrano.dev/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Lew — Agents that work.">
+<meta property="og:description" content="Des agents IA sur mesure qui font avancer le travail. Conçus et déployés par Louis Serrano.">
+<meta property="og:url" content="https://lew.lserrano.dev/">
+<meta property="og:image" content="https://lew.lserrano.dev/assets/louis-serrano.png">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds.css?v=8">
+<link rel="stylesheet" href="/home.css?v=10">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=7">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Louis Serrano","jobTitle":"AI Engineer & DevOps","email":"mailto:pro.louis.serrano@gmail.com","url":"https://lew.lserrano.dev/","sameAs":["https://github.com/hemvall","https://lserrano.dev/"]}
+</script>
+<link rel="stylesheet" href="/agent-cta.css?v=2">
+<link rel="stylesheet" href="/hero-fit.css?v=26">
+<link rel="stylesheet" href="/landing/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6M9 11h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2Z"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14.5 10h4M14.5 13.5h3"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2.5"/><circle cx="12.5" cy="10" r="2.5"/><path d="M9 16.5c.7-1.6 2-2.5 3.5-2.5s2.8.9 3.5 2.5M3 8h3M3 12h3M3 16h3"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-pilot" viewBox="0 0 24 24"><path d="M5 21h14M8 21V8l4-3 4 3v13M8 12h8M12 12v9"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M11 7h5a3 3 0 0 1 3 3v3M13 17H8a3 3 0 0 1-3-3v-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.6M15 21v-3.3a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2S17.2 2.6 15 4a11 11 0 0 0-6 0C6.8 2.6 5.7 2.9 5.7 2.9a4.4 4.4 0 0 0-.1 3.2 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-nav" data-nav>
+  <canvas class="site-nav__life" id="lifeField" aria-hidden="true"></canvas>
+  <div class="wrap site-nav__inner">
+    <a class="brand" href="/" aria-label="Lew par Louis Serrano, accueil"><img class="lew-logo-img" src="/assets/lew-logo.png?v=7" alt="" width="38" height="29"><span class="lew-brand">LEW</span><small class="lew-by">by Louis Serrano</small></a>
+    <nav class="site-nav__links" aria-label="Navigation principale">
+      <a href="/#cas">Cas d’usage</a><a href="/#methode">Méthode</a><a href="/#apropos">À propos</a><a href="/#faq">FAQ</a><a class="btn lew-neon" href="#site"><span class="lew-neon__halo" aria-hidden="true"></span><span class="lew-neon__border" aria-hidden="true"></span><span class="lew-neon__label">Essayer un agent</span></a>
+    </nav>
+    <div class="site-nav__actions">
+      <a class="btn btn--dark btn--sm" href="/#contact" data-contact>Parlons de votre projet</a>
+      <button class="site-nav__burger" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="site-nav__sheet" id="navSheet" hidden>
+    <nav aria-label="Menu mobile"><a href="/#cas">Cas d’usage</a><a href="/#methode">Méthode</a><a href="/#apropos">À propos</a><a href="/#faq">FAQ</a><a class="btn lew-neon" href="#site"><span class="lew-neon__halo" aria-hidden="true"></span><span class="lew-neon__border" aria-hidden="true"></span><span class="lew-neon__label">Essayer un agent</span></a></nav>
+    <a class="btn btn--dark" href="/#contact" data-contact>Parlons de votre projet</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero__copy">
+      <div class="hero__content">
+        
+        <h1 class="h1" id="heroTitle">Mettez l’IA au travail.<br><span class="soft">Lew s’occupe<span class="hero-title-break"></span> du reste.</span></h1>
+        <p class="lead hero__lead">Pour vos équipes ou les clients de votre agence, Lew retrouve les bonnes informations, traite les demandes entrantes et prépare les actions dans vos outils. Des agents IA sur mesure, avec votre validation aux moments clés.</p>
+        <form id="lew-demo">
+          <label for="site">Quelle tâche confier à Lew ?</label>
+          <div class="btn lew-neon"><span class="lew-neon__halo"></span><span class="lew-neon__border"></span>
+          <div class="lew-neon__label"><input required maxlength="200" id="site" placeholder="Votre site ou votre métier" aria-describedby="hint"><button id="go">Essayer →</button></div></div>
+          <small id="hint">Lew peut analyser votre page publique ou votre métier avec l’IA.</small>
+          <button type="button" id="examples">Explorer les exemples métier ↗</button>
+        </form>
+        <div class="lew-value"><span><span class="lew-value__icon lew-value__icon--knowledge" aria-hidden="true"></span><b>RAG &amp; connaissance</b><small>retrouver et exploiter le bon contexte</small></span><span><span class="lew-value__icon lew-value__icon--robot" aria-hidden="true"></span><b>Agents métier</b><small>raisonner, décider et utiliser vos outils</small></span><span><span class="lew-value__icon lew-value__icon--automation" aria-hidden="true"></span><b>Automatisations</b><small>faire circuler le travail sans copier-coller</small></span></div><p class="hero__id"><strong>LEW</strong> · RAG · agents · automatisations · conçu et intégré par Louis Serrano</p>
+      </div>
+      <div class="hero__visual hero__visual--lew">
+        <div class="lew-scene" id="lewScene" aria-label="Lew orchestre les connaissances, les modèles IA et les outils métier">
+          <img class="lew-scene__image" src="/assets/lew-office-corrected.png" alt="Lew au travail dans un bureau, devant son ordinateur">
+          
+          <svg class="lew-links" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+            <defs><mask id="lew-link-clearance"><rect width="1000" height="640" fill="white"/><ellipse cx="625" cy="405" rx="190" ry="160" fill="black"/></mask></defs>
+            <g mask="url(#lew-link-clearance)">
+            <path class="lew-link lew-link--km" d="M345 300 C405 275 445 245 505 220"/>
+            <path class="lew-link lew-link--mt" d="M620 190 C685 175 720 182 770 215"/>
+            <path class="lew-link lew-link--ta" d="M850 325 C885 365 880 410 842 455"/>
+            <path class="lew-link lew-link--ak" d="M748 500 C650 555 505 550 405 472 C360 438 338 397 337 350"/>
+            <circle class="lew-node" r="4"><animateMotion dur="5.4s" repeatCount="indefinite" path="M345 300 C405 275 445 245 505 220"/></circle>
+            <circle class="lew-node" r="4"><animateMotion dur="5.8s" begin="-1.4s" repeatCount="indefinite" path="M620 190 C685 175 720 182 770 215"/></circle>
+            <circle class="lew-node" r="4"><animateMotion dur="5.2s" begin="-2.3s" repeatCount="indefinite" path="M850 325 C885 365 880 410 842 455"/></circle>
+            <circle class="lew-node" r="4"><animateMotion dur="7.2s" begin="-3.1s" repeatCount="indefinite" path="M748 500 C650 555 505 550 405 472 C360 438 338 397 337 350"/></circle>
+            </g>
+          </svg>
+<article class="lew-glass lew-glass--knowledge"><header><strong>Connaissances</strong><span class="lew-glass__more" aria-hidden="true">⋮</span></header><ul><li><img src="/assets/logos/notion.svg" alt=""><span><b>Notion</b><small>124 documents</small></span></li><li><img src="/assets/logos/googledrive.svg" alt=""><span><b>Google Drive</b><small>318 fichiers</small></span></li><li><img src="/assets/logos/confluence.svg" alt=""><span><b>Confluence</b><small>89 pages</small></span></li><li><img src="/assets/logos/slack.svg" alt=""><span><b>Docs internes</b><small>Synchronisés</small></span></li></ul></article><article class="lew-glass lew-glass--models"><header><strong>Modèles IA</strong><span class="lew-glass__more" aria-hidden="true">⋮</span></header><ul><li><img src="/assets/models/claude.svg" alt=""><span><b>Claude</b></span></li><li><img src="/assets/models/chatgpt.svg" alt=""><span><b>GPT-4o</b></span></li><li><img src="/assets/models/mistral.svg" alt=""><span><b>Mistral</b></span></li><li><img src="/assets/hermes-agent.png" alt=""><span><b>Hermes</b></span></li></ul></article><article class="lew-glass lew-glass--tools"><header><strong>Outils métier</strong><span class="lew-glass__more" aria-hidden="true">⋮</span></header><ul><li><img src="/assets/logos/hubspot.svg" alt=""><span><b>HubSpot</b></span></li><li><img src="/assets/logos/odoo.svg" alt=""><span><b>Odoo</b></span></li><li><img src="/assets/logos/pennylane.svg" alt=""><span><b>Pennylane</b></span></li><li><img src="/assets/logos/slack.svg" alt=""><span><b>Slack</b></span></li><li><img src="/assets/logos/salesforce.svg" alt=""><span><b>Salesforce</b></span></li></ul></article>          <article class="lew-glass lew-glass--actions lew-glass--live" data-lew-actions>
+            <header><span class="lew-glass__glyph">⌁</span><strong>Actions en cours</strong><span class="lew-glass__more">⋮</span></header>
+            <ul>
+              <li class="is-done"><i></i><span>Analyse des opportunités</span></li>
+              <li class="is-done"><i></i><span>Rédaction des emails</span></li>
+              <li class="is-done"><i></i><span>Mise à jour du CRM</span></li>
+              <li class="is-running"><i></i><span data-lew-action>Génération du rapport…</span></li>
+            </ul>
+            <div class="lew-progress"><span></span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+  </section>
+<aside class="hero-experience" aria-label="L’ingénieur derrière Lew">
+  <div class="wrap hero-experience__inner">
+    <img src="/assets/louis-serrano.png" alt="Louis Serrano" width="56" height="56" loading="lazy">
+    <div><p><strong>Lew, conçu et intégré par Louis Serrano.</strong></p><p>Ingénierie logicielle et DevOps : standardisation et automatisation sur un environnement de plus de 170 dépôts.</p></div>
+    <a class="link" href="#apropos">Voir mon parcours <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
+<section class="integration-band" aria-label="Intégrations"><div class="wrap integration-band__inner"><p>S’intègre avec<br>vos outils préférés</p><div class="integration-band__logos"><span><img src="/assets/logos/notion.svg" alt="" width="22" height="22">Notion</span><span><img src="/assets/logos/googledrive.svg" alt="" width="22" height="22">Google Drive</span><span><img src="/assets/logos/confluence.svg" alt="" width="22" height="22">Confluence</span><span><img src="/assets/logos/slack.svg" alt="" width="22" height="22">Slack</span><span><img src="/assets/logos/hubspot.svg" alt="" width="22" height="22">HubSpot</span><span><img src="/assets/logos/odoo.svg" alt="" width="22" height="22">Odoo</span><span><img src="/assets/logos/pennylane.svg" alt="" width="22" height="22">Pennylane</span><span><img src="/assets/logos/salesforce.svg" alt="" width="22" height="22">Salesforce</span></div><p>Et les meilleurs<br>modèles IA</p><div class="integration-band__logos"><span><img src="/assets/models/claude.svg" alt="" width="22" height="22">Claude</span><span><img src="/assets/models/chatgpt.svg" alt="" width="22" height="22">GPT-4o</span><span><img src="/assets/models/mistral.svg" alt="" width="22" height="22">Mistral</span><span><img src="/assets/hermes-agent.png" alt="" width="22" height="22">Hermes</span></div></div></section><div class="wrap lew-features"><a class="lew-feature" href="#cas"><span class="lew-feature__icon"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><div><h2>Comprend votre métier</h2><p>Connecte vos connaissances pour fournir des réponses fiables et contextuelles.</p></div><span aria-hidden="true">→</span></a><a class="lew-feature" href="#cas"><span class="lew-feature__icon"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h2>Agit dans vos outils</h2><p>Interagit avec vos logiciels (CRM, ERP, email, etc.) comme un membre de l’équipe.</p></div><span aria-hidden="true">→</span></a><a class="lew-feature" href="#methode"><span class="lew-feature__icon"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><div><h2>Automatise vos processus</h2><p>Orchestre des agents pour exécuter des workflows de bout en bout.</p></div><span aria-hidden="true">→</span></a><a class="lew-feature" href="#methode"><span class="lew-feature__icon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h2>Garde le contrôle</h2><p>Vous gardez la main avec des validations humaines et une traçabilité complète.</p></div><span aria-hidden="true">→</span></a></div>
+  <section class="hero-demo" aria-label="Exemple d’assistant documentaire">
+    <div class="wrap hero__stage-wrap">
+      <div class="stage" id="heroStage" data-anim>
+        <div class="stage__scene">
+          <article class="qcard" aria-label="Question posée à l’assistant">
+            <div class="mcard__top"><span class="mcard__icon" aria-hidden="true"><svg class="i"><use href="#i-doc"/></svg></span><strong>Vos connaissances internes</strong></div>
+            <div class="swap" data-swap>
+              <div class="swap__item is-on">
+                <p class="qcard__who"><strong>Camille · équipe achats</strong><span>Une question du quotidien</span></p>
+                <p class="qcard__q">« Je dois signer un devis fournisseur de <mark>12&nbsp;000&nbsp;€</mark>. Qui doit valider&#8239;? »</p>
+              </div>
+              <div class="swap__item">
+                <p class="qcard__who"><strong>Alex · équipe produit</strong><span>Une question du quotidien</span></p>
+                <p class="qcard__q">« Combien de jours puis-je <mark>télétravailler</mark> chaque semaine&#8239;? »</p>
+              </div>
+              <div class="swap__item">
+                <p class="qcard__who"><strong>Sam · équipe commerciale</strong><span>Une question du quotidien</span></p>
+                <p class="qcard__q">« J’ai perdu mon <mark>ordinateur</mark> en déplacement. Que dois-je faire&#8239;? »</p>
+              </div>
+            </div>
+            <p class="qcard__note">La réponse existe quelque part dans les procédures. Encore faut-il retrouver <mark>le bon passage</mark>.</p>
+            <p class="qcard__foot">Politique achats · Délégations · Guides internes<br><span>Vos documents deviennent interrogeables.</span></p>
+          </article>
+
+          <div class="stage__link" aria-hidden="true"><span></span><svg class="i"><use href="#i-right"/></svg></div>
+
+          <article class="acard" id="heroAnswer" aria-label="Réponse de l’assistant documentaire">
+            <div class="mcard__top"><span class="mcard__icon mcard__icon--ink" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span><div><strong>Votre assistant documentaire</strong><span>Connecté à vos connaissances</span></div></div>
+            <div class="acard__body">
+              <div class="swap" data-swap>
+                <div class="swap__item is-on">
+                  <h3 class="acard__title">Voici qui doit valider.</h3>
+                  <p class="acard__text">Pour un devis de <strong>12&nbsp;000&nbsp;€</strong>, demandez d’abord l’accord du <strong>responsable achats</strong>, puis la signature de la <strong>direction financière</strong>.</p>
+                  <ol class="refs">
+                    <li><span>01</span><div><strong>Politique achats · §&nbsp;3.2</strong><small>Validation des devis à partir de 10&nbsp;000&nbsp;€</small></div></li>
+                    <li><span>02</span><div><strong>Délégations · p.&nbsp;8</strong><small>Signature par la direction financière</small></div></li>
+                  </ol>
+                  <div class="excerpts">
+                    <blockquote><cite>Politique achats · §&nbsp;3.2</cite>« Tout devis fournisseur d’un montant égal ou supérieur à 10&nbsp;000&nbsp;€ nécessite l’accord préalable du responsable achats. »</blockquote>
+                    <blockquote><cite>Délégations · p.&nbsp;8</cite>« Après validation du responsable achats, la direction financière procède à la signature électronique du devis. »</blockquote>
+                  </div>
+                </div>
+                <div class="swap__item">
+                  <h3 class="acard__title">Deux jours, avec un cadre clair.</h3>
+                  <p class="acard__text">Vous pouvez télétravailler <strong>2&nbsp;jours par semaine</strong>, après validation de votre manager. Le <strong>mardi reste un jour de présence sur site</strong>.</p>
+                  <ol class="refs">
+                    <li><span>01</span><div><strong>Accord télétravail · art.&nbsp;4</strong><small>Deux jours par semaine maximum</small></div></li>
+                    <li><span>02</span><div><strong>Règlement interne · p.&nbsp;12</strong><small>Présence collective le mardi</small></div></li>
+                  </ol>
+                  <div class="excerpts">
+                    <blockquote><cite>Accord télétravail · art.&nbsp;4</cite>« Le télétravail est autorisé jusqu’à deux jours par semaine, après validation du manager. »</blockquote>
+                    <blockquote><cite>Règlement interne · p.&nbsp;12</cite>« Le mardi est une journée de présence obligatoire sur site pour l’ensemble de l’équipe. »</blockquote>
+                  </div>
+                </div>
+                <div class="swap__item">
+                  <h3 class="acard__title">Les bons réflexes, tout de suite.</h3>
+                  <p class="acard__text">Prévenez <strong>immédiatement le support</strong>, puis déclarez l’incident <strong>sous 24&nbsp;heures</strong>. Le support déclenchera le verrouillage à distance.</p>
+                  <ol class="refs">
+                    <li><span>01</span><div><strong>Procédure sécurité · §&nbsp;6</strong><small>Alerter le support sans attendre</small></div></li>
+                    <li><span>02</span><div><strong>Guide déplacements · p.&nbsp;19</strong><small>Déclaration sous 24&nbsp;heures</small></div></li>
+                  </ol>
+                  <div class="excerpts">
+                    <blockquote><cite>Procédure sécurité · §&nbsp;6</cite>« Toute perte d’équipement doit être immédiatement signalée au support afin de déclencher son verrouillage à distance. »</blockquote>
+                    <blockquote><cite>Guide déplacements · p.&nbsp;19</cite>« En cas de perte d’un ordinateur en déplacement, une déclaration d’incident doit être déposée dans les 24&nbsp;heures. »</blockquote>
+                  </div>
+                </div>
+              </div>
+              <span class="acard__thinking" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <button class="btn btn--dark btn--sm acard__btn" id="heroSourcesBtn" type="button" aria-expanded="false"><span>Consulter les passages sources</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <p class="acard__foot">Une réponse vérifiable, directement dans vos documents.</p>
+          </article>
+        </div>
+
+        <div class="stage__bar">
+          <ol class="stage__steps" aria-hidden="true"><li class="is-on">Reçu</li><li>Compris</li><li>Répondu</li></ol>
+          <div class="stage__controls" role="group" aria-label="Parcourir les exemples">
+          <button class="stage__arrow stage__arrow--prev" type="button" data-example-prev aria-label="Exemple précédent"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+          <div class="stage__dots" role="group" aria-label="Choisir un exemple">
+            <button type="button" class="is-on" aria-label="Exemple 1 sur 3 : devis fournisseur" aria-pressed="true"></button>
+            <button type="button" aria-label="Exemple 2 sur 3 : télétravail" aria-pressed="false"></button>
+            <button type="button" aria-label="Exemple 3 sur 3 : ordinateur perdu" aria-pressed="false"></button>
+          </div>
+          <span class="stage__count" data-example-count aria-live="polite" aria-atomic="true">1 / 3</span>
+          <button class="stage__arrow" type="button" data-example-next aria-label="Exemple suivant"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="stage__caption">Assistant documentaire avec réponses sourcées · Extraits fictifs pour cette démonstration.</p>
+    </div>
+  </section>
+
+
+
+  <!-- Énoncé -->
+  <section class="statement" aria-label="Approche">
+    <div class="wrap statement__inner reveal">
+      <p class="eyebrow">Ce que je change pour vos équipes</p>
+      <p class="statement__text">Vos équipes ont mieux à faire que chercher, recopier et relancer. <span>Je connecte vos outils et vos connaissances pour automatiser ces tâches, retrouver les bonnes réponses et <mark>libérer du temps</mark> pour vos clients.</span></p>
+    </div>
+  </section>
+
+  <!-- Cas d’usage -->
+  <section class="section section--soft" id="cas" aria-labelledby="casTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Cas d’usage</p><h2 class="h2" id="casTitle">Un quotidien.<br><span class="soft">Beaucoup plus fluide.</span></h2></div>
+        <p class="copy">Voilà ce que vos équipes, ou celles de vos clients, peuvent utiliser au quotidien.<br><span class="small">Démonstrations illustratives · données fictives.</span></p>
+      </div>
+
+      <div class="uc reveal">
+        <div class="uc__tabs" role="tablist" aria-label="Cas d’usage">
+          <button class="uc__tab" role="tab" id="ucTab1" aria-controls="ucPanel1" aria-selected="true" tabindex="0" type="button"><span class="uc__num">01</span><span class="uc__lbl"><b>Assistant documentaire</b><small>Réduire le temps de recherche</small></span></button>
+          <button class="uc__tab" role="tab" id="ucTab2" aria-controls="ucPanel2" aria-selected="false" tabindex="-1" type="button"><span class="uc__num">02</span><span class="uc__lbl"><b>Emails et PDF → CRM</b><small>Traiter plus de demandes</small></span></button>
+          <button class="uc__tab" role="tab" id="ucTab3" aria-controls="ucPanel3" aria-selected="false" tabindex="-1" type="button"><span class="uc__num">03</span><span class="uc__lbl"><b>Support client trié</b><small>Répondre plus vite aux clients</small></span></button>
+        </div>
+
+        <div class="uc__panels">
+          <!-- Panneau 1 : RAG -->
+          <div class="uc__panel" role="tabpanel" id="ucPanel1" aria-labelledby="ucTab1" tabindex="0">
+            <div class="uc__intro">
+              <p class="uc__benefit">01 · Réduire le temps de recherche</p>
+              <h3 class="uc__title">Assistant documentaire avec réponses sourcées</h3>
+              <p class="copy">Un collègue pose sa question comme à un expert. L’assistant répond et montre les documents utilisés.</p>
+            </div>
+            <div class="screen" data-anim id="ragDemo">
+              <div class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span>Assistant procédures internes</span></div>
+              <div class="rag">
+                <div class="rag__chat">
+                  <div class="swap" data-swap>
+                    <div class="swap__item is-on">
+                      <p class="bubble bubble--q">Je dois signer un devis fournisseur de 12&nbsp;000&nbsp;€. Qui doit valider&#8239;?</p>
+                      <div class="bubble bubble--a"><p>Pour 12&nbsp;000&nbsp;€, demandez d’abord l’accord du responsable achats, puis la signature électronique de la direction financière.</p><span class="srcs"><span>Politique achats · §&nbsp;3.2</span><span>Délégations · p.&nbsp;8</span></span></div>
+                    </div>
+                    <div class="swap__item">
+                      <p class="bubble bubble--q">Combien de jours puis-je télétravailler par semaine&#8239;?</p>
+                      <div class="bubble bubble--a"><p>Vous pouvez télétravailler jusqu’à 2&nbsp;jours par semaine, après validation de votre manager. Les mardis restent obligatoirement sur site.</p><span class="srcs"><span>Accord télétravail · art.&nbsp;4</span><span>Règlement interne · p.&nbsp;12</span></span></div>
+                    </div>
+                    <div class="swap__item">
+                      <p class="bubble bubble--q">Comment déclarer un ordinateur perdu pendant un déplacement&#8239;?</p>
+                      <div class="bubble bubble--a"><p>Prévenez immédiatement le support informatique, puis remplissez le formulaire d’incident dans les 24&nbsp;heures. Le support déclenchera le verrouillage à distance.</p><span class="srcs"><span>Procédure sécurité · §&nbsp;6</span><span>Guide déplacements · p.&nbsp;19</span></span></div>
+                    </div>
+                  </div>
+                  <span class="rag__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <dl class="rag__metrics">
+                  <div><dt>réponses validées</dt><dd data-metric="quality">92&nbsp;%</dd></div>
+                  <div><dt>temps de réponse</dt><dd data-metric="speed">1,4&nbsp;s</dd></div>
+                  <div><dt>questions ce mois-ci</dt><dd data-metric="requests">248</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="gains">
+              <p class="gains__title">Ce que cet assistant peut changer pour votre équipe</p>
+              <ul class="gains__list" aria-label="Exemple de gains pour 100 demandes RH par mois">
+                <li><span class="gains__label"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Temps retrouvé</span><strong>≈&nbsp;30&nbsp;h <small>/ mois</small></strong><span class="gains__desc">rendues à l’équipe RH</span></li>
+                <li><span class="gains__label"><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg>Capacité réaffectable</span><strong>≈&nbsp;800&nbsp;€ <small>/ mois</small></strong><span class="gains__desc">valeur estimée du travail RH réaffectable</span></li>
+                <li><span class="gains__label"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg>Traitement accéléré</span><strong>20&nbsp;min <small>/ demande</small></strong><span class="gains__desc">économisées sur lecture, recherche et réponse</span></li>
+              </ul>
+              <p class="small gains__note">Scénario&#8239;: 100&nbsp;demandes RH/mois. Comprendre la demande, chercher l’information et rédiger la réponse prend 22&nbsp;min sans assistant, contre 2&nbsp;min pour vérifier et transmettre sa réponse. Capacité valorisée à 25&nbsp;€/h&#8239;; coût IA indicatif de 4&nbsp;€/mois à 0,04&nbsp;€/demande, hors intégration, hébergement et maintenance. Gains réels à mesurer lors du diagnostic.</p>
+            </div>
+          </div>
+
+          <!-- Panneau 2 : Email → CRM -->
+          <div class="uc__panel" role="tabpanel" id="ucPanel2" aria-labelledby="ucTab2" tabindex="0" hidden>
+            <div class="uc__intro">
+              <p class="uc__benefit">02 · Traiter plus de demandes</p>
+              <h3 class="uc__title">Emails et PDF transformés en actions métier</h3>
+              <p class="copy">Une demande reçue par email devient une opportunité commerciale prête à suivre. Le commercial vérifie, puis l’ajoute au CRM en un clic.</p>
+            </div>
+            <div class="screen">
+              <div class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span>Boîte de réception → CRM</span></div>
+              <div class="flow">
+                <div class="mail">
+                  <p class="mail__from"><span class="avatar" aria-hidden="true">C</span><span><strong>Claire · Novacorp</strong><small>Objet&#8239;: devis pour notre équipe</small></span></p>
+                  <p>Bonjour, nous cherchons 40&nbsp;licences pour notre agence de Lyon. Budget prévu&#8239;: 12&nbsp;000&nbsp;€. Idéalement avant fin octobre.</p>
+                  <p class="mail__sign">Claire · Novacorp</p>
+                </div>
+                <div class="flow__arrow" aria-hidden="true"><svg class="i"><use href="#i-right"/></svg></div>
+                <div class="crm">
+                  <p class="crm__status"><span class="status-dot" aria-hidden="true"></span>Nouvelle opportunité détectée</p>
+                  <p class="crm__name">Novacorp <span>Confiance 94&nbsp;%</span></p>
+                  <dl class="crm__fields">
+                    <div><dt>Contact</dt><dd>Claire Martin</dd></div>
+                    <div><dt>Besoin</dt><dd>40&nbsp;licences</dd></div>
+                    <div><dt>Montant</dt><dd>12&nbsp;000&nbsp;€</dd></div>
+                    <div><dt>Échéance</dt><dd>31&nbsp;octobre</dd></div>
+                  </dl>
+                  <p class="crm__review"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>À vérifier puis créer dans le CRM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau 3 : Support -->
+          <div class="uc__panel" role="tabpanel" id="ucPanel3" aria-labelledby="ucTab3" tabindex="0" hidden>
+            <div class="uc__intro">
+              <p class="uc__benefit">03 · Répondre plus vite aux clients</p>
+              <h3 class="uc__title">Support client trié et préparé automatiquement</h3>
+              <p class="copy">Chaque message est compris, priorisé et envoyé à la bonne équipe. Une réponse personnalisée est préparée, tout en laissant la validation finale à un humain.</p>
+            </div>
+            <div class="screen" data-anim id="supportDemo">
+              <div class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span>Support · file entrante</span></div>
+              <div class="flow">
+                <div class="swap" data-swap>
+                  <div class="swap__item is-on ticket">
+                    <p class="ticket__subject">Paiement débité, commande bloquée</p>
+                    <p>Bonjour, mon paiement de 89&nbsp;€ est passé mais ma commande reste en attente depuis hier.</p>
+                    <p class="ticket__from">Sophie Bernard · reçu il y a 2&nbsp;min</p>
+                  </div>
+                  <div class="swap__item ticket">
+                    <p class="ticket__subject">Je souhaite modifier mon adresse</p>
+                    <p>Ma commande vient d’être confirmée, mais j’ai indiqué mon ancienne adresse de livraison. Pouvez-vous la corriger&#8239;?</p>
+                    <p class="ticket__from">Marc Petit · reçu à l’instant</p>
+                  </div>
+                  <div class="swap__item ticket">
+                    <p class="ticket__subject">Produit reçu endommagé</p>
+                    <p>Le colis est arrivé ce matin et l’écran est fissuré. Je joins une photo. Comment obtenir un échange&#8239;?</p>
+                    <p class="ticket__from">Amine Diallo · reçu il y a 1&nbsp;min</p>
+                  </div>
+                </div>
+                <div class="flow__arrow" aria-hidden="true"><svg class="i"><use href="#i-right"/></svg></div>
+                <div class="swap" data-swap>
+                  <div class="swap__item is-on triage">
+                    <p class="triage__head"><strong>Équipe paiements</strong><span class="prio prio--high">Priorité haute</span></p>
+                    <p class="triage__tags"><span>Paiement</span><span>Commande bloquée</span></p>
+                    <div class="triage__draft"><strong>Réponse proposée</strong><p>Bonjour Sophie, nous avons bien retrouvé votre paiement. Je transmets votre dossier à notre équipe paiements pour débloquer la commande aujourd’hui.</p></div>
+                    <p class="triage__done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Assigné à Léa · réponse prête à valider</p>
+                  </div>
+                  <div class="swap__item triage">
+                    <p class="triage__head"><strong>Équipe livraison</strong><span class="prio">À traiter aujourd’hui</span></p>
+                    <p class="triage__tags"><span>Adresse</span><span>Départ imminent</span></p>
+                    <div class="triage__draft"><strong>Réponse proposée</strong><p>Bonjour Marc, votre colis n’est pas encore parti. Nous pouvons modifier l’adresse&#8239;: pouvez-vous nous confirmer la nouvelle adresse complète&#8239;?</p></div>
+                    <p class="triage__done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Assigné à Nadia · informations demandées</p>
+                  </div>
+                  <div class="swap__item triage">
+                    <p class="triage__head"><strong>Service après-vente</strong><span class="prio prio--high">Priorité haute</span></p>
+                    <p class="triage__tags"><span>Produit endommagé</span><span>Échange</span></p>
+                    <div class="triage__draft"><strong>Réponse proposée</strong><p>Bonjour Amine, désolé pour ce problème. Votre demande d’échange est prioritaire&#8239;; nous vous envoyons une étiquette de retour prépayée.</p></div>
+                    <p class="triage__done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Assigné au SAV · échange prérempli</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cas métier finance -->
+  <section class="section" aria-labelledby="financeTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Un cas métier concret</p><h2 class="h2" id="financeTitle">Une question, deux systèmes.<br><span class="soft">Les bons droits.</span></h2></div>
+        <p class="copy">Pour la finance, l’assistant rapproche les deals du CRM et les factures de l’outil comptable. La réponse dépend des accès de la personne connectée.</p>
+      </div>
+
+      <div class="fin reveal" id="finance">
+        <div class="fin__top">
+          <p class="fin__query">« Combien de deals avons-nous signés avec Atlas Industrie, et où en est leur facturation&#8239;? »</p>
+          <div class="fin__as">
+            <span id="finRoleLabel">Voir la réponse en tant que</span>
+            <div class="seg" role="group" aria-labelledby="finRoleLabel">
+              <button type="button" data-role="finance" aria-pressed="true">Nadia · Finance</button>
+              <button type="button" data-role="sales" aria-pressed="false">Léa · Commercial</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fin__diagram">
+          <svg class="fin__wires" aria-hidden="true" focusable="false"><path/><path/><path class="is-invoice"/><path class="is-out"/></svg>
+          <div class="fin__inputs">
+            <div class="fin__node"><span class="fin__ico" aria-hidden="true"><svg class="i"><use href="#i-id"/></svg></span><div><b>Identité &amp; droits</b><span id="finIdentity">Nadia · rôle Finance</span></div></div>
+            <div class="fin__node"><span class="fin__ico" aria-hidden="true"><svg class="i"><use href="#i-crm"/></svg></span><div><b>CRM</b><span>3 deals signés · 84&nbsp;000&nbsp;€</span></div></div>
+            <div class="fin__node fin__node--invoice"><span class="fin__ico" aria-hidden="true"><svg class="i"><use href="#i-receipt"/></svg></span><div><b>Facturation</b><span id="finInvoice">2 réglées · 1 en attente</span></div><svg class="i fin__lock" aria-hidden="true"><use href="#i-lock"/></svg></div>
+          </div>
+          <div class="fin__ctx">
+            <span class="fin__core" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mark"/></svg></span>
+            <b>Couche de contexte</b>
+            <span id="finContext">Vérifie les droits et relie les données autorisées.</span>
+            <small>LLM au choix de l’entreprise</small>
+          </div>
+          <div class="fin__answer" aria-live="polite">
+            <p class="fin__answer-label"><span class="status-dot" aria-hidden="true"></span><span id="finAnswerLabel">Réponse à Nadia</span></p>
+            <h3>Atlas Industrie</h3>
+            <p id="finAnswerText">3 deals signés pour 84&nbsp;000&nbsp;€. Deux factures réglées (52&nbsp;000&nbsp;€)&#8239;; une facture de 32&nbsp;000&nbsp;€ reste en attente.</p>
+            <p class="fin__foot"><span id="finSources">Sources&#8239;: CRM · outil de facturation</span><span class="fin__access" id="finAccess">Vue Finance</span></p>
+          </div>
+        </div>
+        <p class="small fin__note">Démonstration avec des données fictives. Les droits viennent de la gouvernance de l’entreprise&#8239;; le modèle ne les décide pas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="section section--soft" id="methode" aria-labelledby="methodeTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Ma façon de travailler</p><h2 class="h2" id="methodeTitle">Trois étapes.<br><span class="soft">Un périmètre clair.</span></h2></div>
+        <p class="copy">Du premier diagnostic à l’intégration, chaque étape répond à une question et produit un livrable concret. Vous validez la suite avant d’engager la phase suivante.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <p class="step__num"><span>01</span>Diagnostic</p>
+          <span class="step__ico" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span>
+          <h3 class="h3">Identifier ce qui vous ralentit</h3>
+          <p class="copy">Nous repérons les tâches à faible valeur ajoutée, les outils concernés et le gain potentiel pour l’équipe.</p>
+          <p class="step__out"><span>Vous repartez avec</span>un plan d’action et un périmètre chiffré.</p>
+        </li>
+        <li class="step reveal" data-delay="1">
+          <p class="step__num"><span>02</span>Pilote</p>
+          <span class="step__ico" aria-hidden="true"><svg class="i"><use href="#i-flask"/></svg></span>
+          <h3 class="h3">Vérifier le gain sur le terrain</h3>
+          <p class="copy">Une première version sur un workflow réel, pour comparer le temps passé et la qualité du résultat.</p>
+          <p class="step__out"><span>Vous repartez avec</span>un pilote testable et des résultats mesurables.</p>
+        </li>
+        <li class="step reveal" data-delay="2">
+          <p class="step__num"><span>03</span>Intégration</p>
+          <span class="step__ico" aria-hidden="true"><svg class="i"><use href="#i-plug"/></svg></span>
+          <h3 class="h3">Intégrer au quotidien</h3>
+          <p class="copy">La solution rejoint les outils existants. Les actions sensibles sont validées et le passage de relais est préparé.</p>
+          <p class="step__out"><span>Vous repartez avec</span>une solution testée, documentée et reprenable.</p>
+        </li>
+      </ol>
+      <div class="steps__foot reveal">
+        <p><strong>Je vous accompagne du cadrage à la livraison.</strong> Nous convenons du périmètre et du prix avant chaque phase.</p>
+        <a class="link" href="#contact">Échanger sur un besoin <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formats -->
+  <section class="section" aria-labelledby="formatsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Des formats adaptés au terrain</p><h2 class="h2" id="formatsTitle">Une collaboration claire.<br><span class="soft">Du premier test à la production.</span></h2></div>
+        <p class="copy">À vos côtés, sous votre marque&#8239;: en direct avec vos équipes ou en marque blanche pour vos clients.</p>
+      </div>
+      <div class="bento">
+        <article class="bento__card bento__card--feature reveal">
+          <p class="bento__tag"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Pour les agences</p>
+          <div>
+            <h3>Votre marque devant, mon expertise derrière.</h3>
+            <p>J’interviens en marque blanche ou avec votre équipe. Nous définissons ensemble le périmètre, les échanges avec le client et les livrables.</p>
+          </div>
+        </article>
+        <article class="bento__card reveal" data-delay="1">
+          <p class="bento__tag"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Connaissances fiables</p>
+          <div><h3>Des réponses sourcées.</h3><p>Recherche dans les documents autorisés, citations et droits d’accès&#8239;: l’assistant aide à retrouver l’information vérifiable.</p></div>
+        </article>
+        <article class="bento__card reveal" data-delay="1">
+          <p class="bento__tag"><svg class="i" aria-hidden="true"><use href="#i-pilot"/></svg>Avant de déployer</p>
+          <div><h3>Un pilote sur le réel.</h3><p>Une première version sur un workflow et des données représentatives permet de mesurer la valeur avant d’étendre le projet.</p></div>
+        </article>
+        <article class="bento__card reveal" data-delay="2">
+          <p class="bento__tag"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Dans vos outils</p>
+          <div><h3>Intégré, testé, transmissible.</h3><p>Connexion aux API et aux outils existants, tests, suivi et documentation&#8239;: la solution peut être reprise par votre équipe.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section class="section about" id="apropos" aria-labelledby="aproposTitle">
+    <div class="wrap">
+      <div class="about__grid">
+        <figure class="about__id reveal">
+          <img src="/assets/louis-serrano.png" width="400" height="400" alt="Portrait de Louis Serrano" loading="lazy">
+          <figcaption><strong>Louis Serrano</strong><span>AI Engineer &amp; DevOps</span></figcaption>
+        </figure>
+        <div class="about__copy reveal" data-delay="1">
+          <p class="eyebrow">À propos</p>
+          <h2 class="h2" id="aproposTitle">Ingénieur de fond.<br><span class="soft">Partenaire de terrain.</span></h2>
+          <p class="about__lead">Je combine produit, logiciel, DevOps et IA appliquée pour prendre en charge une brique complète, sans perdre de vue l’équipe qui l’utilisera et celle qui la maintiendra.</p>
+          <p>Mon parcours m’a amené à intervenir sur des produits web, des environnements industriels et des plateformes DevOps. J’y ai développé une approche très concrète&#8239;: <strong>comprendre le système existant avant d’y ajouter de la technologie.</strong> Aujourd’hui, je mets ce socle au service de projets d’IA appliquée&#8239;: assistants documentaires, extraction, automatisations, agents outillés et passage à la production.</p>
+          <p>Je travaille en direct avec les équipes ou en marque blanche. Dans les deux cas, les décisions, limites et indicateurs restent visibles.</p>
+        </div>
+      </div>
+
+      <ul class="about__pillars reveal">
+        <li><b>DevOps</b><span>CI/CD, Docker, GitLab et environnements</span></li>
+        <li><b>Produit</b><span>Du besoin utilisateur à l’intégration</span></li>
+        <li><b>IA</b><span>RAG, agents, evals et observabilité</span></li>
+        <li class="about__metric"><b>170+</b><span>dépôts accompagnés en environnement DevOps</span></li>
+      </ul>
+
+      <div class="about__more">
+        <div class="reveal">
+          <h3 class="about__h">Parcours</h3>
+          <ul class="timeline">
+            <li><b>HORIBA</b><span>Ingénierie DevOps, standardisation et automatisation sur un environnement multi-projets.</span></li>
+            <li><b>Iberext</b><span>Développement et intégration de solutions logicielles dans un contexte métier.</span></li>
+            <li><b>Riverboat</b><span>Produit numérique et expérience interactive, avec une attention portée à l’usage final.</span></li>
+          </ul>
+        </div>
+        <div class="reveal" data-delay="1">
+          <h3 class="about__h">Stack</h3>
+          <ul class="tags"><li>Python</li><li>TypeScript</li><li>LangChain</li><li>Langfuse</li><li>n8n</li><li>Docker</li><li>GitLab CI/CD</li><li>MCP</li><li>APIs &amp; Webhooks</li></ul>
+          <h3 class="about__h">Langues &amp; format</h3>
+          <ul class="tags"><li>Français · natif</li><li>Anglais · professionnel</li><li>À distance</li><li>Freelance</li></ul>
+          <a class="about__gh" href="https://github.com/hemvall" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>github.com/hemvall <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sous le capot -->
+  <section class="section section--soft" id="capot" aria-labelledby="capotTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Architecture, intégrations et qualité</p><h2 class="h2" id="capotTitle">Sous le capot.<br><span class="soft">Pour votre équipe technique.</span></h2></div>
+        <p class="copy">Quatre volets pour comprendre comment la solution est construite, intégrée et suivie.</p>
+      </div>
+
+      <div class="acc reveal">
+        <details class="acc__item">
+          <summary><span class="acc__n">01</span><span class="acc__t"><b>RAG et recherche documentaire</b><small>Retrouver les bonnes informations avant de générer une réponse.</small></span><span class="acc__ico" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="acc__panel"><div class="acc__inner">
+            <p class="acc__intro">Le modèle ne répond pas uniquement avec ce qu’il a appris. Il recherche d’abord les passages utiles dans les documents autorisés, puis construit une réponse sourcée.</p>
+            <div class="ragx">
+              <div class="ragx__card">
+                <p class="ragx__h"><b>Le chemin d’une question</b><span>Cliquez sur une étape</span></p>
+                <div class="pipe" role="group" aria-label="Étapes du pipeline RAG">
+                  <button class="pipe__step" type="button" data-step="0" aria-pressed="true"><span>01</span><b>Préparer</b><small>Découper et indexer les documents</small></button>
+                  <button class="pipe__step" type="button" data-step="1" aria-pressed="false"><span>02</span><b>Rechercher</b><small>Trouver les passages pertinents</small></button>
+                  <button class="pipe__step" type="button" data-step="2" aria-pressed="false"><span>03</span><b>Contrôler</b><small>Filtrer les droits et les sources</small></button>
+                  <button class="pipe__step" type="button" data-step="3" aria-pressed="false"><span>04</span><b>Répondre</b><small>Générer avec le contexte retrouvé</small></button>
+                </div>
+                <p class="pipe__detail" id="pipeDetail" aria-live="polite"><b>Préparer les connaissances.</b> Les documents sont nettoyés, découpés en passages cohérents puis indexés pour pouvoir être retrouvés rapidement.</p>
+              </div>
+              <div class="ragx__card">
+                <p class="ragx__h"><b>RAG en pratique</b><span>Ce que reçoit réellement le modèle</span></p>
+                <div class="qtabs" role="tablist" aria-label="Choisir un exemple">
+                  <button class="qtab" role="tab" type="button" id="qtab0" data-query="0" aria-selected="true" aria-controls="retrieval" tabindex="0">Achat 12&nbsp;000&nbsp;€</button>
+                  <button class="qtab" role="tab" type="button" id="qtab1" data-query="1" aria-selected="false" aria-controls="retrieval" tabindex="-1">Télétravail</button>
+                  <button class="qtab" role="tab" type="button" id="qtab2" data-query="2" aria-selected="false" aria-controls="retrieval" tabindex="-1">Matériel perdu</button>
+                </div>
+                <div class="retrieval" id="retrieval" role="tabpanel" aria-labelledby="qtab0" aria-live="polite">
+                  <div class="retrieval__row"><strong>1. Question de l’utilisateur</strong><span id="rq">Je dois signer un devis fournisseur de 12&nbsp;000&nbsp;€. Qui doit valider&#8239;?</span></div>
+                  <div class="retrieval__row"><strong>2. Documents retrouvés et classés</strong><div class="scores" id="rscores">
+                    <div class="score"><span>Politique achats · §&nbsp;3.2</span><i style="--s:96%"></i><b>96&nbsp;%</b></div>
+                    <div class="score"><span>Délégations · p.&nbsp;8</span><i style="--s:89%"></i><b>89&nbsp;%</b></div>
+                    <div class="score"><span>Guide fournisseurs · p.&nbsp;4</span><i style="--s:61%"></i><b>61&nbsp;%</b></div>
+                  </div></div>
+                  <div class="retrieval__row"><strong>3. Informations fiables extraites</strong><span id="rctx">À partir de 10&nbsp;000&nbsp;€, le responsable achats valide le devis. La direction financière réalise ensuite la signature électronique.</span></div>
+                  <div class="retrieval__row retrieval__row--out"><strong>Réponse remise à l’utilisateur</strong><span id="rout">Pour un devis de 12&nbsp;000&nbsp;€, demandez d’abord la validation du responsable achats, puis la signature de la direction financière.</span></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </details>
+
+        <details class="acc__item">
+          <summary><span class="acc__n">02</span><span class="acc__t"><b>MCP et intégration aux outils</b><small>Connecter l’IA au CRM, aux API et aux données existantes.</small></span><span class="acc__ico" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="acc__panel"><div class="acc__inner">
+            <p class="acc__intro">MCP fournit une manière standard de présenter des outils et des données à un modèle. Je l’utilise lorsqu’il simplifie réellement l’intégration, sans l’imposer à tous les projets.</p>
+            <div class="arts">
+              <article><h4><span>01</span>Des outils clairement définis</h4><p>Chaque action possède des entrées typées, une sortie attendue et un périmètre précis. Le modèle peut par exemple <strong>chercher un client ou préparer un ticket</strong>, sans accès direct à toute la base.</p></article>
+              <article><h4><span>02</span>Une intégration à l’existant</h4><p>CRM, Microsoft&nbsp;365, base documentaire ou API interne restent les systèmes de référence. La couche IA vient <strong>lire ou déclencher une action contrôlée</strong>, sans remplacer inutilement les outils métier.</p></article>
+            </div>
+          </div></div>
+        </details>
+
+        <details class="acc__item">
+          <summary><span class="acc__n">03</span><span class="acc__t"><b>Agents et automatisations</b><small>Enchaîner plusieurs étapes tout en gardant le contrôle.</small></span><span class="acc__ico" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="acc__panel"><div class="acc__inner">
+            <p class="acc__intro">Un agent devient utile lorsqu’une tâche nécessite de choisir un outil, vérifier un résultat puis poursuivre selon le contexte. Pour un workflow fixe, une automatisation classique reste souvent plus simple et plus fiable.</p>
+            <div class="arts">
+              <article><h4><span>01</span>Décider dans un cadre limité</h4><p>L’agent ne reçoit que les outils nécessaires. Les règles, budgets d’exécution et arrêts sont explicites afin d’éviter les boucles et les <strong>actions imprévisibles</strong>.</p></article>
+              <article><h4><span>02</span>Valider les moments sensibles</h4><p>Un humain confirme avant l’envoi d’un email, la modification d’une donnée ou toute opération irréversible. Le système prépare et accélère le travail, mais <strong>ne décide pas seul quand le risque est élevé</strong>.</p></article>
+            </div>
+          </div></div>
+        </details>
+
+        <details class="acc__item">
+          <summary><span class="acc__n">04</span><span class="acc__t"><b>Évaluation, observabilité et production</b><small>Mesurer la qualité, comprendre les erreurs et livrer une solution reprenable.</small></span><span class="acc__ico" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+          <div class="acc__panel"><div class="acc__inner">
+            <p class="acc__intro">Une fonctionnalité IA doit rester mesurable après la démonstration. Je relie les tests avant livraison aux traces observées en production.</p>
+            <div class="arts">
+              <article><h4><span>01</span>Évaluer avant de livrer</h4><p>Un jeu de cas représentatifs mesure la <strong>qualité des réponses, des sources et des actions</strong>. Les changements de prompt, de modèle ou d’architecture peuvent être comparés objectivement.</p></article>
+              <article><h4><span>02</span>Observer en production</h4><p>Appels, erreurs, coûts et temps de réponse sont tracés pour identifier <strong>où le système échoue et pourquoi</strong>, sans relire manuellement toutes les conversations.</p></article>
+              <article><h4><span>03</span>Protéger les accès</h4><p>Permissions, validation des entrées, secrets et journalisation sont intégrés à la conception. Chaque utilisateur ne peut consulter ou déclencher que <strong>ce que son rôle autorise</strong>.</p></article>
+              <article><h4><span>04</span>Livrer une brique reprenable</h4><p>API, configuration, tests, déploiement et documentation sont pensés ensemble. Votre équipe récupère une solution <strong>maintenable et intégrée à l’existant</strong>.</p></article>
+            </div>
+          </div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq">
+      <div class="faq__head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2" id="faqTitle">Questions fréquentes.</h2>
+        <p class="copy">Une autre question&#8239;? <a class="link" href="#contact">Écrivez-moi</a></p>
+      </div>
+      <div class="faq__list reveal" data-delay="1">
+        <details class="faq__item">
+          <summary>Pouvez-vous intervenir en marque blanche&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>Oui. J’interviens en marque blanche ou avec votre équipe. Nous définissons ensemble le périmètre, les échanges avec le client et les livrables&#8239;: votre marque devant, mon expertise derrière.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Faut-il changer nos outils&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>Non. CRM, Microsoft&nbsp;365, base documentaire ou API interne restent les systèmes de référence. La couche IA vient lire ou déclencher une action contrôlée, sans remplacer inutilement les outils métier.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Comment le prix est-il fixé&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>Nous convenons du périmètre et du prix avant chaque phase. Le diagnostic aboutit à un plan d’action et un périmètre chiffré&#8239;; vous validez la suite avant d’engager la phase suivante.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Quel modèle d’IA utilisez-vous&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>Celui que choisit l’entreprise. Les changements de prompt, de modèle ou d’architecture peuvent ensuite être comparés objectivement sur un jeu de cas représentatifs.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Que deviennent nos données et les droits d’accès&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>L’assistant recherche uniquement dans les documents autorisés. Les droits viennent de la gouvernance de l’entreprise&#8239;; le modèle ne les décide pas. Permissions, validation des entrées, secrets et journalisation sont intégrés à la conception&#8239;: chaque utilisateur ne peut consulter ou déclencher que ce que son rôle autorise.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Et après la livraison&#8239;?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq__a"><p>API, configuration, tests, déploiement et documentation sont pensés ensemble&#8239;: votre équipe récupère une solution testée, documentée et reprenable. En production, appels, erreurs, coûts et temps de réponse sont tracés pour identifier où le système échoue et pourquoi.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section--soft" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact">
+      <div class="contact__copy reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="h2" id="contactTitle">Un premier échange.<br><span class="soft">Un besoin concret à cadrer.</span></h2>
+        <p class="lead">Partons d’une tâche qui vous prend trop de temps. Nous examinons vos outils, les données disponibles et vos contraintes pour déterminer si un premier pilote est pertinent.</p>
+        <div class="channels">
+          <a class="channel" href="mailto:pro.louis.serrano@gmail.com"><span class="channel__ico" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span><span class="channel__txt"><small>Par email</small><strong>pro.louis.serrano@gmail.com</strong></span></a>
+          <a class="channel" href="tel:+33605439893"><span class="channel__ico" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span><span class="channel__txt"><small>Un échange de vive voix</small><strong>06&nbsp;05&nbsp;43&nbsp;98&nbsp;93</strong></span></a>
+        </div>
+      </div>
+      <div class="contact__card card card--raised reveal" data-delay="1">
+        <span class="contact__card-icon" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>
+        <h3 class="h3">Quelle tâche souhaitez-vous simplifier&#8239;?</h3>
+        <p>Indiquez la tâche, les outils concernés et ce qui bloque aujourd’hui. Ces éléments serviront de point de départ à notre échange.</p>
+        <a class="btn btn--dark" href="#contact" data-contact>Parlons de votre projet <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <noscript><p class="small">Vous pouvez aussi écrire directement à <a href="mailto:pro.louis.serrano@gmail.com">pro.louis.serrano@gmail.com</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div><a class="brand" href="/"><img class="lew-logo-img" src="/assets/lew-logo.png?v=7" alt="" width="42" height="32"><span class="lew-brand">LEW</span></a><p>Automatisations et assistants IA reliés à vos outils. En direct ou en marque blanche.</p></div>
+      <div><h3>Site</h3><ul><li><a href="/#cas">Cas d’usage</a></li><li><a href="/#methode">Méthode</a></li><li><a href="/#faq">FAQ</a></li><li><a href="#site">Essayer un agent</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:pro.louis.serrano@gmail.com">Email</a></li><li><a href="tel:+33605439893">06 05 43 98 93</a></li><li><a href="https://github.com/hemvall" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://lserrano.dev/">Portfolio ↗</a></li></ul></div>
+    </div>
+    <div class="site-footer__bottom"><span>© <span data-year>2026</span> Louis Serrano</span><a href="mailto:pro.louis.serrano@gmail.com">pro.louis.serrano@gmail.com</a></div>
+  </div>
+</footer>
+
+<script src="/ui.js?v=2" defer></script>
+<script src="/need-form.js?v=5" defer></script>
+<script src="/home.js?v=2" defer></script>
+<script src="/life-field.js?v=3" defer></script>
+<script src="/lew-hero.js?v=6" defer></script>
+
+<dialog id="preview" aria-labelledby="preview-title">
+<button id="dismiss" aria-label="Fermer">×</button>
+<strong id="preview-title"><img src="/assets/lew-logo.png" alt="" width="45"> Lew · Démo métier</strong>
+<p id="status" role="status"></p>
+<div id="choices"></div>
+<div id="result" tabindex="-1">
+<small id="mode"></small> <small id="source"></small>
+<h2 id="title"></h2><ol></ol>
 <div class="output"><b>Exemple de brouillon</b><p id="draft"></p></div>
-<a id="contact">Étudier ce scénario avec Louis ↗</a>
-</div></article>
-</section>
-<section id="projet">
-<p class="tag">TRAVAILLER ENSEMBLE</p>
-<h2>Du premier exemple à votre équipe.</h2>
-<div class="steps">
-<div><b>01 &nbsp; Choisir la tâche</b><p>Vous me montrez une demande anonymisée et la réponse attendue. Ensemble, on identifie les données utiles et les décisions à garder en main.</p></div>
-<div><b>02 &nbsp; Tester un prototype</b><p>Je construis une première version sur quelques dossiers. On compare le temps de traitement, les erreurs et les corrections nécessaires.</p></div>
-<div><b>03 &nbsp; Intégrer à vos outils</b><p>Si les tests sont concluants, je connecte l’agent à vos logiciels et mets en place les droits d’accès, les validations et le suivi des erreurs.</p></div>
-</div></section>
-</main><footer><a href="https://lserrano.dev/">Louis Serrano ↗</a><a href="/workspace">Espace de travail</a></footer>
-</body></html>
+<a id="handoff">Étudier ce scénario avec Louis ↗</a>
+</div></dialog>
+<script type="module" src="/landing/app.js"></script>
+</body>
+</html>
