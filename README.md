@@ -215,3 +215,7 @@ server. Use a dedicated low-budget key and configure per-client throttling at
 the reverse proxy before enabling a paid endpoint. The provider receives up to
 4,500 characters of page text or the submitted activity. Check provider
 retention settings before launch. The contact link opens a draft email only.
+
+Vercel builds only the public landing assets and the analysis function.
+Run `node scripts/build-landing.mjs` to verify the static output locally.
+Use the standalone Node server for the private /workspace and Codex worker.
